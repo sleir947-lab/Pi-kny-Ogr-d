@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-      <link rel="icon" href="/img/favicon.ico">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Projektowanie ogrodów - Piękny Ogród</title>
+    <title>Kompleksowe Zakładanie Ogrodów - Piękny Ogród</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        /* === STYLE GLOBALNE === */
         * {
             margin: 0;
             padding: 0;
@@ -15,10 +13,21 @@
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
         
+        :root {
+            --primary-green: #2d5c3d;
+            --light-green: #4CAF50;
+            --dark-green: #1a2e23;
+            --light-gray: #f9fbf9;
+            --dark-gray: #333;
+            --white: #ffffff;
+            --accent: #ff9800;
+            --footer-bg: #2a2a2a;
+        }
+        
         body {
             line-height: 1.6;
-            color: #333;
-            background-color: #fff;
+            color: var(--dark-gray);
+            background-color: var(--white);
             overflow-x: hidden;
         }
         
@@ -34,21 +43,28 @@
         }
         
         h1, h2, h3, h4 {
-            color: #2d5c3d;
+            color: var(--primary-green);
             margin-bottom: 20px;
             line-height: 1.2;
         }
         
         h1 {
-            font-size: 3.5rem;
+            font-size: 3.2rem;
             font-weight: 700;
         }
         
         h2 {
             font-size: 2.5rem;
-            margin-bottom: 40px;
             position: relative;
-            padding-bottom: 20px;
+            padding-bottom: 15px;
+            margin-bottom: 40px;
+        }
+        
+        h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--primary-green);
+            padding-bottom: 10px;
         }
         
         h2:after {
@@ -56,30 +72,21 @@
             position: absolute;
             width: 80px;
             height: 4px;
-            background-color: #4CAF50;
+            background-color: var(--light-green);
             bottom: 0;
             left: 0;
+            border-radius: 2px;
         }
         
-          h3 {
-            font-size: 1.8rem;
-            margin-bottom: 15px;
-            color: #2d5c3d;
-            border-bottom: 2px solid #4CAF50;
-            padding-bottom: 10px;
-        }
-        
-        p {
-            margin-bottom: 20px;
-            font-size: 1.1rem;
-            color: #555;
-            line-height: 1.7;
+        .center-title h2:after {
+            left: 50%;
+            transform: translateX(-50%);
         }
         
         .btn {
             display: inline-block;
-            background-color: #4CAF50;
-            color: white;
+            background-color: var(--light-green);
+            color: var(--white);
             padding: 16px 35px;
             border-radius: 50px;
             text-decoration: none;
@@ -88,22 +95,34 @@
             transition: all 0.3s ease;
             border: none;
             cursor: pointer;
-            text-align: center;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.2);
         }
         
         .btn:hover {
-            background-color: #3d8b40;
+            background-color: var(--primary-green);
             transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            box-shadow: 0 8px 25px rgba(45, 92, 61, 0.3);
         }
         
-        /* === NAGŁÓWEK === */
+        .btn-secondary {
+            background-color: transparent;
+            border: 2px solid var(--light-green);
+            color: var(--light-green);
+        }
+        
+        .btn-secondary:hover {
+            background-color: var(--light-green);
+            color: var(--white);
+        }
+        
+        /* HEADER */
         .service-header {
-            background-color: white;
+            background-color: var(--white);
             box-shadow: 0 2px 20px rgba(0,0,0,0.08);
             position: sticky;
             top: 0;
             z-index: 1000;
+            transition: all 0.3s ease;
         }
         
         .header-container {
@@ -116,7 +135,7 @@
         .logo {
             font-size: 2rem;
             font-weight: 800;
-            color: #2d5c3d;
+            color: var(--primary-green);
             text-decoration: none;
             display: flex;
             align-items: center;
@@ -124,17 +143,16 @@
         }
         
         .logo i {
-            color: #4CAF50;
-            font-size: 1.8rem;
+            color: var(--light-green);
         }
         
         .logo span {
-            color: #4CAF50;
+            color: var(--light-green);
         }
         
         .back-link {
             text-decoration: none;
-            color: #333;
+            color: var(--dark-gray);
             font-weight: 600;
             font-size: 1.05rem;
             transition: color 0.3s;
@@ -144,195 +162,366 @@
         }
         
         .back-link:hover {
-            color: #4CAF50;
+            color: var(--light-green);
         }
         
-        /* === HERO SEKCJA === */
+        /* HERO SECTION */
         .service-hero {
-            position: relative;
             background: linear-gradient(rgba(45, 92, 61, 0.9), rgba(45, 92, 61, 0.9)), url('');
             background-size: cover;
             background-position: center;
-            color: white;
+            color: var(--white);
             min-height: 70vh;
             display: flex;
             align-items: center;
             padding: 100px 0;
         }
         
-        .service-hero .container {
-            position: relative;
-            z-index: 2;
-        }
-        
         .service-hero h1 {
-            color: white;
-            font-size: 3.5rem;
+            color: var(--white);
+            font-size: 3.2rem;
             margin-bottom: 25px;
-            line-height: 1.1;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
         }
         
         .service-hero p {
-            color: #eee;
+            color: rgba(255,255,255,0.9);
             font-size: 1.3rem;
             margin-bottom: 40px;
             max-width: 600px;
+            line-height: 1.7;
         }
         
-        /* === TREŚĆ USŁUGI === */
-        .service-content {
-            padding: 100px 0;
-        }
-        
+        /* CONTENT BLOCKS */
         .content-block {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 60px;
             margin-bottom: 80px;
+        }
+        
+        .content-block p {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+        
+        /* BENEFITS */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .benefit-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            border-top: 4px solid var(--light-green);
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+        
+        .benefit-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+        }
+        
+        .benefit-card h3 {
+            display: flex;
             align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+            border: none;
         }
         
-        .content-block:nth-child(even) .content-image {
-            order: 2;
+        .benefit-icon {
+            color: var(--light-green);
+            font-size: 1.8rem;
         }
         
-        .content-block:nth-child(even) .content-text {
-            order: 1;
+        /* CAROUSEL */
+        .carousel-section {
+            padding: 80px 0;
+            background-color: var(--light-gray);
         }
-        
-        .content-image {
-            border-radius: 15px;
+
+        .carousel-container {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
             overflow: hidden;
+            border-radius: 15px;
             box-shadow: 0 15px 35px rgba(0,0,0,0.1);
         }
-        
-        .content-image img {
-            width: 100%;
-            height: 400px;
-            object-fit: cover;
-            transition: transform 0.5s ease;
+
+        .carousel-track {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+            height: 500px;
         }
-        
-        .content-image:hover img {
-            transform: scale(1.05);
-        }
-        
-        .content-text ul {
-            list-style: none;
-            margin-bottom: 30px;
-        }
-        
-        .content-text ul li {
-            margin-bottom: 15px;
-            padding-left: 30px;
+
+        .carousel-slide {
+            min-width: 100%;
+            height: 100%;
             position: relative;
         }
-        
-        .content-text ul li:before {
-            content: '✓';
+
+        .carousel-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .carousel-caption {
             position: absolute;
+            bottom: 0;
             left: 0;
-            color: #4CAF50;
-            font-weight: bold;
-            font-size: 1.2rem;
-        }
-        
-        .highlight-box {
-            background: linear-gradient(135deg, #f0f7f0 0%, #e8f4e8 100%);
-            border-radius: 15px;
-            padding: 40px;
-            margin: 60px 0;
-            border-left: 5px solid #4CAF50;
-        }
-        
-        .highlight-box h3 {
-            color: #2d5c3d;
-            margin-bottom: 20px;
-        }
-        
-        /* === PROCES PRACY === */
-        .process-section {
-            background-color: #f9fbf9;
-            padding: 100px 0;
-        }
-        
-        .process-steps {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 30px;
-        }
-        
-        .process-step {
-            background: white;
-            border-radius: 15px;
-            padding: 40px 30px;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            color: var(--white);
+            padding: 30px;
             text-align: center;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-            transition: transform 0.3s ease;
+        }
+
+        .carousel-caption h3 {
+            color: var(--white);
+            margin-bottom: 10px;
+            font-size: 1.5rem;
+            border: none;
         }
         
-        .process-step:hover {
-            transform: translateY(-10px);
+        .carousel-caption p {
+            color: rgba(255,255,255,0.9);
+            font-size: 1rem;
+        }
+
+        .carousel-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.9);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            color: var(--primary-green);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            transition: all 0.3s ease;
+        }
+
+        .carousel-nav:hover {
+            background: var(--white);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .carousel-prev {
+            left: 20px;
+        }
+
+        .carousel-next {
+            right: 20px;
+        }
+
+        .carousel-dots {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 30px;
+        }
+
+        .carousel-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ddd;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .carousel-dot.active {
+            background: var(--light-green);
+            transform: scale(1.3);
         }
         
-        .step-number {
-            width: 60px;
-            height: 60px;
-            background: #4CAF50;
-            color: white;
+        /* WORK STAGES */
+        .stages-timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 50px auto;
+        }
+        
+        .stage-item {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            border-left: 4px solid var(--light-green);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .stage-item:hover {
+            transform: translateX(5px);
+        }
+        
+        .stage-number {
+            position: absolute;
+            left: -15px;
+            top: 25px;
+            background: var(--light-green);
+            color: var(--white);
+            width: 30px;
+            height: 30px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.5rem;
             font-weight: bold;
-            margin: 0 auto 25px;
+            font-size: 1rem;
         }
         
-        /* === CTA SEKCJA === */
+        /* FAQ */
+        .faq-container {
+            max-width: 800px;
+            margin: 40px auto 0;
+        }
+        
+        .faq-item {
+            background: var(--white);
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .faq-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: var(--primary-green);
+            font-size: 1.1rem;
+        }
+        
+        .faq-answer {
+            margin-top: 15px;
+            color: #555;
+            display: none;
+            line-height: 1.6;
+        }
+        
+        .faq-answer.active {
+            display: block;
+        }
+        
+        /* TESTIMONIALS */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .testimonial-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+        
+        .testimonial-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            color: #555;
+            line-height: 1.7;
+            position: relative;
+            padding-left: 20px;
+        }
+        
+        .testimonial-text:before {
+            content: '"';
+            font-size: 3rem;
+            color: var(--light-green);
+            position: absolute;
+            left: 0;
+            top: -10px;
+            opacity: 0.3;
+        }
+        
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--primary-green);
+            font-size: 1.1rem;
+        }
+        
+        /* CTA SECTION */
         .cta-section {
-            background: linear-gradient(135deg, #2d5c3d 0%, #1a2e23 100%);
-            color: white;
-            padding: 100px 0;
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--dark-green) 100%);
+            color: var(--white);
             text-align: center;
+            padding: 100px 0;
+            border-radius: 15px;
+            margin: 40px 20px;
         }
         
         .cta-section h2 {
-            color: white;
+            color: var(--white);
         }
         
         .cta-section h2:after {
-            background-color: #4CAF50;
+            background-color: var(--light-green);
             left: 50%;
             transform: translateX(-50%);
         }
         
         .cta-section p {
-            color: #ddd;
+            color: rgba(255,255,255,0.9);
             max-width: 700px;
             margin: 0 auto 40px;
+            font-size: 1.2rem;
         }
         
-        /* === PRZYCISK PRZEWIJANIA === */
+        /* SCROLL TO TOP BUTTON */
         .scroll-top {
             position: fixed;
-            bottom: 40px;
-            right: 40px;
+            bottom: 30px;
+            right: 30px;
             width: 50px;
             height: 50px;
-            background: #4CAF50;
+            background: var(--light-green);
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: white;
+            color: var(--white);
             font-size: 1.5rem;
             text-decoration: none;
             box-shadow: 0 5px 15px rgba(0,0,0,0.2);
             opacity: 0;
             visibility: hidden;
             transition: all 0.3s ease;
-            z-index: 999;
+            z-index: 9999;
         }
         
         .scroll-top.visible {
@@ -341,15 +530,16 @@
         }
         
         .scroll-top:hover {
-            background: #3d8b40;
+            background: var(--primary-green);
             transform: translateY(-5px);
         }
         
-        /* === STOPKA === */
-        .service-footer {
-            background-color: #1a2e23;
-            color: white;
+        /* FOOTER */
+        .pricing-footer {
+                 background-color: #1a2e23; 
+            color: var(--white);
             padding: 80px 0 30px;
+            margin-top: 80px;
         }
         
         .footer-content {
@@ -363,20 +553,21 @@
             font-size: 2.2rem;
             font-weight: 800;
             margin-bottom: 25px;
-            color: white;
+            color: var(--white);
         }
         
         .footer-logo span {
-            color: #4CAF50;
+            color: var(--light-green);
         }
         
         .footer-about p {
             color: #bbb;
             margin-bottom: 25px;
+            line-height: 1.6;
         }
         
         .footer-links h3, .footer-contact h3 {
-            color: white;
+            color: var(--white);
             margin-bottom: 30px;
             font-size: 1.4rem;
         }
@@ -392,15 +583,15 @@
         .footer-links ul li a {
             color: #bbb;
             text-decoration: none;
-            transition: color 0.3s;
+            transition: all 0.3s;
             display: flex;
             align-items: center;
             gap: 10px;
         }
         
         .footer-links ul li a:hover {
-            color: #4CAF50;
-            transform: translateX(5px);
+            color: var(--light-green);
+            padding-left: 5px;
         }
         
         .footer-contact p {
@@ -412,7 +603,7 @@
         }
         
         .footer-contact i {
-            color: #4CAF50;
+            color: var(--light-green);
             margin-top: 5px;
         }
         
@@ -428,65 +619,86 @@
             justify-content: center;
             width: 45px;
             height: 45px;
-            background: rgba(255,255,255,0.08);
+            background: rgba(255,255,255,0.1);
             border-radius: 50%;
-            color: white;
+            color: var(--white);
             font-size: 1.2rem;
             transition: all 0.3s;
         }
         
         .footer-social a:hover {
-            background: #4CAF50;
+            background: var(--light-green);
             transform: translateY(-5px);
         }
         
         .copyright {
             text-align: center;
             padding-top: 40px;
-            border-top: 1px solid #2d4a38;
-            color: #999;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
             font-size: 0.95rem;
         }
         
-        /* === RESPONSYWNOŚĆ === */
-        @media (max-width: 1200px) {
-            h1 { font-size: 3rem; }
-            h2 { font-size: 2.3rem; }
-        }
-        
+        /* RESPONSIVENESS */
         @media (max-width: 992px) {
-            .content-block {
-                grid-template-columns: 1fr;
-                gap: 40px;
-            }
-            
-            .content-block:nth-child(even) .content-image,
-            .content-block:nth-child(even) .content-text {
-                order: initial;
-            }
-            
-            .service-hero h1 {
+            h1 {
                 font-size: 2.8rem;
+            }
+            
+            h2 {
+                font-size: 2.2rem;
+            }
+            
+            .carousel-track {
+                height: 400px;
             }
         }
         
         @media (max-width: 768px) {
             .header-container {
-                padding: 15px 0;
                 flex-direction: column;
                 gap: 15px;
+                text-align: center;
             }
             
-            h1 { font-size: 2.5rem; }
-            h2 { font-size: 2rem; }
+            h1 {
+                font-size: 2.3rem;
+            }
+            
+            h2 {
+                font-size: 1.9rem;
+            }
             
             .service-hero {
                 padding: 70px 0;
-                min-height: 60vh;
+                text-align: center;
             }
             
             .service-hero h1 {
                 font-size: 2.3rem;
+            }
+            
+            .service-hero p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            
+            .carousel-track {
+                height: 350px;
+            }
+            
+            .carousel-nav {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+            
+            .carousel-caption {
+                padding: 20px;
+            }
+            
+            .carousel-caption h3 {
+                font-size: 1.2rem;
             }
             
             .scroll-top {
@@ -497,38 +709,61 @@
                 font-size: 1.3rem;
             }
             
-            .footer-content {
-                grid-template-columns: 1fr;
-                gap: 40px;
+            .cta-section {
+                margin: 40px 10px;
+                padding: 70px 20px;
             }
         }
         
         @media (max-width: 480px) {
-            h1 { font-size: 2.2rem; }
-            h2 { font-size: 1.8rem; }
+            h1 {
+                font-size: 2rem;
+            }
+            
+            h2 {
+                font-size: 1.7rem;
+            }
             
             .service-hero h1 {
                 font-size: 2rem;
             }
             
-            .highlight-box {
-                padding: 25px;
+            .carousel-track {
+                height: 300px;
             }
             
-            .process-step {
-                padding: 30px 20px;
+            .carousel-nav {
+                width: 35px;
+                height: 35px;
+                font-size: 1rem;
+            }
+            
+            .carousel-caption h3 {
+                font-size: 1rem;
             }
             
             .btn {
+                padding: 14px 30px;
+                font-size: 1rem;
                 width: 100%;
                 max-width: 300px;
+            }
+            
+            .benefits-grid,
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stage-item {
+                padding: 25px 20px;
             }
         }
     </style>
 </head>
 <body>
-    <!-- NAGŁÓWEK -->
-    <header class="service-header">
+    <!-- HEADER -->
+   
+    <header class="pricing-header">
         <div class="container header-container">
             <a href="/" class="logo">
                 <i class="fas fa-leaf"></i>
@@ -542,128 +777,268 @@
         </div>
     </header>
 
-    <!-- HERO SEKCJA -->
+    <!-- HERO SECTION -->
     <section class="service-hero">
         <div class="container">
-            <h1>Projektowanie ogrodów</h1>
-            <p>Tworzymy niepowtarzalne ogrody marzeń - od koncepcji do realizacji. Nasze projekty łączą piękno z funkcjonalnością, tworząc przestrzenie idealne do relaksu i odpoczynku.</p>
-            <a href="#contact-form" class="btn">Zamów bezpłatny projekt</a>
+            <h1>Kompleksowe Zakładanie Ogrodów</h1>
+            <p>Tworzymy ogrody marzeń od podstaw. Od pustego terenu do gotowego miejsca do relaksu w ciągu kilku tygodni. Profesjonalne podejście, doświadczona ekipa i gwarancja satysfakcji.</p>
+            <a href="#contact" class="btn">Zamów bezpłatną wycenę</a>
         </div>
     </section>
 
-    <!-- TREŚĆ USŁUGI -->
-    <section class="service-content">
-        <div class="container">
-            <div class="content-block">
-                <div class="content-image">
-                    <img src="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae" alt="Projektowanie ogrodów Warszawa">
+    <!-- MAIN CONTENT -->
+    <section class="container">
+        <div class="content-block">
+            <h2>Tworzymy ogród Twoich marzeń</h2>
+            <p>Budynek już stoi, ale teren wokół jest pusty? To idealny moment, aby stworzyć wyjątkowy ogród - Twoją prywatną oazę spokoju. Miejsce, gdzie rano wypijesz kawę, a wieczorem odpoczniesz z rodziną. Przestrzeń, w której dzieci będą bezpiecznie się bawić, a Ty znajdziesz chwilę wytchnienia.</p>
+            <p>Powierz nam swój teren, a my w ciągu kilku tygodni przekształcimy go w piękny, funkcjonalny ogród, skrojony na miarę Twoich potrzeb i marzeń.</p>
+        </div>
+
+        <div class="content-block">
+            <h2>Dlaczego warto wybrać nas?</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <h3><i class="fas fa-award benefit-icon"></i> Doświadczenie</h3>
+                    <p>Ponad 8 lat doświadczenia i setki zrealizowanych projektów. Wiemy, jak uniknąć błędów i wykonujemy pracę poprawnie za pierwszym razem.</p>
                 </div>
-                <div class="content-text">
-                    <h2>Indywidualne podejście do każdego projektu</h2>
-                    <p>Każdy ogród jest wyjątkowy, dlatego każdy projekt zaczynamy od szczegółowej analizy terenu i rozmowy z klientem. Poznajemy Twoje potrzeby, preferencje i styl życia, aby stworzyć ogród idealnie dopasowany do Ciebie.</p>
+                <div class="benefit-card">
+                    <h3><i class="fas fa-bolt benefit-icon"></i> Szybkość</h3>
+                    <p>Dobra organizacja pracy pozwala nam wykonać standardowy ogród (250 m²) w ciągu zaledwie 1 tygodnia. Szanujemy Twój czas.</p>
+                </div>
+                <div class="benefit-card">
+                    <h3><i class="fas fa-tools benefit-icon"></i> Kompleksowość</h3>
+                    <p>Posiadamy cały niezbędny sprzęt i współpracujemy z najlepszymi dostawcami. Oferujemy pełny zakres usług "pod klucz".</p>
+                </div>
+                <div class="benefit-card">
+                    <h3><i class="fas fa-seedling benefit-icon"></i> Jakość</h3>
+                    <p>Wykorzystujemy tylko materiały najwyższej jakości od sprawdzonych producentów. Każdy ogród dopracowujemy do perfekcji.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CAROUSEL SECTION -->
+    <section class="carousel-section">
+        <div class="container center-title">
+            <h2>Nasze realizacje - ogrody założone od podstaw</h2>
+            
+            <div class="carousel-container">
+                <!-- Navigation buttons -->
+                <button class="carousel-nav carousel-prev" aria-label="Poprzednie zdjęcie">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                
+                <button class="carousel-nav carousel-next" aria-label="Następne zdjęcie">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+                
+                <!-- Slides track -->
+                <div class="carousel-track" id="carouselTrack">
+                    <!-- Slide 0 -->
+                    <div class="carousel-slide">
+                        <img src="https://github.com/sleir947-svg/Piekny-Ogrod.github.io/blob/main/images/DSC_0320.JPG?raw=true" alt="Rabaty kwiatowe z systemem kroplującym" loading="lazy">
+                        <div class="carousel-caption">
+                            <h3>Rabaty kwiatowe z systemem kroplującym</h3>
+                            <p>Warszawa, Białołęka | 2022</p>
+                        </div>
+                    </div>
                     
-                    <h3>Co oferujemy:</h3>
-                    <ul>
-                        <li>Kompleksowe projekty ogrodów</li>
-                        <li>Wizualizacje 3D i 2D</li>
-                        <li>Dobór roślin dostosowany do warunków</li>
-                        <li>Projekty systemów nawadniających</li>
-                        <li>Projekty oświetlenia ogrodowego</li>
-                        <li>Projekty małej architektury</li>
-                    </ul>
-                </div>
-            </div>
-            
-            <div class="content-block">
-                <div class="content-text">
-                    <h2>Nowoczesne technologie w projektowaniu</h2>
-                    <p>Wykorzystujemy najnowsze oprogramowanie do projektowania ogrodów, które pozwala nam tworzyć realistyczne wizualizacje 3D. Dzięki temu jeszcze przed rozpoczęciem prac zobaczysz, jak będzie wyglądał Twój wymarzony ogród.</p>
+                    <!-- Slide 1 -->
+                    <div class="carousel-slide">
+                        <img src="https://github.com/sleir947-svg/Piekny-Ogrod.github.io/blob/main/images/483538615_122115406064791383_1928862876881603438_n.jpg?raw=true" alt="Trawnik z rolki - efekt natychmiastowy" loading="lazy">
+                        <div class="carousel-caption">
+                            <h3>Trawnik z rolki - efekt natychmiastowy</h3>
+                            <p>Warszawa, ROD Perkuna | 2025</p>
+                        </div>
+                    </div>
                     
-                    <h3>Nasze narzędzia:</h3>
-                    <ul>
-                        <li>Zaawansowane oprogramowanie 3D</li>
-                        <li>Cyfrowe modele roślinności</li>
-                        <li>Symulacje wzrostu roślin</li>
-                        <li>Analizy nasłonecznienia terenu</li>
-                        <li>Projekty z uwzględnieniem zmian sezonowych</li>
-                    </ul>
-                </div>
-                <div class="content-image">
-                    <img src="https://images.unsplash.com/photo-1578301978018-3005759f48f7" alt="Nowoczesne projektowanie ogrodów">
+                    <!-- Slide 2 -->
+                    <div class="carousel-slide">
+                        <img src="https://github.com/sleir947-svg/Piekny-Ogrod.github.io/blob/main/images/IMG_20250530_201930.jpg?raw=true" alt="Ogród rodzinny z placem zabaw" loading="lazy">
+                        <div class="carousel-caption">
+                            <h3>Ogród rodzinny z placem zabaw dla dzieci</h3>
+                            <p>Warszawa, Wawer | 2024</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Slide 3 -->
+                    <div class="carousel-slide">
+                        <img src="https://github.com/sleir947-svg/Piekny-Ogrod.github.io/blob/main/images/IMG_20250510_161846.jpg?raw=true" alt="System automatycznego nawadniania" loading="lazy">
+                        <div class="carousel-caption">
+                            <h3>Założenie całego ogrodu od podstaw</h3>
+                            <p>Józefów | 2025</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Slide 4 -->
+                    <div class="carousel-slide">
+                        <img src="https://github.com/sleir947-svg/Piekny-Ogrod.github.io/blob/main/images/IMG_20250225_163333.jpg?raw=true" alt="Profesjonalne układanie kostki brukowej" loading="lazy">
+                        <div class="carousel-caption">
+                            <h3>Profesjonalne układanie kostki brukowej</h3>
+                            <p>Warszawa, Wilanów | 2025</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Slide 5 -->
+                    <div class="carousel-slide">
+                        <img src="https://github.com/sleir947-svg/Piekny-Ogrod.github.io/blob/main/images/IMG_20240907_141439.jpg?raw=true" alt="Trawnik z siewu - naturalny sposób" loading="lazy">
+                        <div class="carousel-caption">
+                            <h3>Trawnik z siewu - naturalny sposób</h3>
+                            <p>Konstancin-Jeziorna | 2024</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Slide 6 -->
+                    <div class="carousel-slide">
+                        <img src="https://github.com/sleir947-svg/Piekny-Ogrod.github.io/blob/main/images/IMG_20240413_121502.jpg?raw=true" alt="Trawa z rolki razem z systemem nawadniania" loading="lazy">
+                        <div class="carousel-caption">
+                            <h3>Trawa z rolki razem z systemem nawadniania</h3>
+                            <p>Warszawa, Wawer | 2024</p>
+                        </div>
+                    </div>
                 </div>
             </div>
             
-            <div class="highlight-box">
-                <h3>Dlaczego warto zamówić projekt ogrodu u nas?</h3>
-                <p><strong>Doświadczenie:</strong> Ponad 8 lat na rynku ogrodniczym i setki zrealizowanych projektów.</p>
-                <p><strong>Kompleksowość:</strong> Oferujemy pełen zakres usług - od projektu po realizację i pielęgnację.</p>
-                <p><strong>Indywidualne podejście:</strong> Każdy projekt traktujemy indywidualnie, bez gotowych szablonów.</p>
-                <p><strong>Gwarancja jakości:</strong> Dajemy gwarancję na wszystkie nasze projekty i realizacje.</p>
+            <!-- Navigation dots -->
+            <div class="carousel-dots" id="carouselDots">
+                <!-- Dots will be generated by JavaScript -->
+            </div>
+            
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="portfolio.html" class="btn btn-secondary">Zobacz więcej realizacji w portfolio</a>
             </div>
         </div>
     </section>
 
-    <!-- PROCES PRACY -->
-    <section class="process-section">
-        <div class="container">
-            <h2 style="text-align: center;">Jak wygląda proces projektowania?</h2>
-            <p style="text-align: center; max-width: 800px; margin: 0 auto 60px;">Nasz proces projektowy to 5 kluczowych etapów, które zapewniają perfekcyjny efekt końcowy.</p>
+    <!-- WORK STAGES SECTION -->
+    <section class="container">
+        <div class="content-block">
+            <h2>Jakie są etapy zakładania ogrodu?</h2>
+            <p>Nasz proces jest starannie zaplanowany i obejmuje wszystkie niezbędne kroki, aby Twój ogród był piękny i funkcjonalny przez lata.</p>
             
-            <div class="process-steps">
-                <div class="process-step">
-                    <div class="step-number">1</div>
-                    <h3>Konsultacja i analiza</h3>
-                    <p>Bezpłatna wizyta na miejscu, analiza terenu, rozmowa o potrzebach i budżecie.</p>
+            <div class="stages-timeline">
+                <!-- Stages 1-8 -->
+                <div class="stage-item">
+                    <div class="stage-number">1-8</div>
+                    <h3>Przygotowanie terenu</h3>
+                    <p>Zamówienie kontenera, koszenie, karczowanie, dostawa ziemi urodzajnej, przekopanie terenu, modelowanie ukształtowania, montaż drenażu oraz budowa tarasu.</p>
                 </div>
                 
-                <div class="process-step">
-                    <div class="step-number">2</div>
-                    <h3>Projekt koncepcyjny</h3>
-                    <p>Przygotowanie wstępnej koncepcji z wizualizacjami 3D i kosztorysem.</p>
+                <!-- Stages 9-15 -->
+                <div class="stage-item">
+                    <div class="stage-number">9-15</div>
+                    <h3>Instalacje techniczne</h3>
+                    <p>Rozprowadzenie instalacji elektrycznej, montaż automatycznego nawadniania z sterownikiem Wi-Fi, czujnikiem deszczu oraz montaż eko-krat.</p>
                 </div>
                 
-                <div class="process-step">
-                    <div class="step-number">3</div>
-                    <h3>Projekt szczegółowy</h3>
-                    <p>Opracowanie dokumentacji wykonawczej ze wszystkimi szczegółami technicznymi.</p>
+                <!-- Stages 16-26 -->
+                <div class="stage-item">
+                    <div class="stage-number">16-26</div>
+                    <h3>Wykonanie i nasadzenia</h3>
+                    <p>Sadzenie roślin, zakładanie trawnika (z rolki lub siewu), montaż oświetlenia, układanie ścieżek oraz wszystkie prace wykończeniowe.</p>
+                </div>
+            </div>
+            
+            <p style="text-align: center; margin-top: 30px;">
+                <a href="#full-stages" class="btn btn-secondary" id="showAllStages">Zobacz wszystkie 26 etapów szczegółowo</a>
+            </p>
+            
+            <!-- Detailed list (hidden by default) -->
+            <div id="fullStagesList" style="display: none; margin-top: 40px;">
+                <h3>Pełna lista 26 etapów prac:</h3>
+                <ol style="columns: 2; column-gap: 40px; margin-top: 20px;">
+                    <li>Zamówienie kontenera na odpady</li>
+                    <li>Koszenie trawnika i usuwanie zarośli</li>
+                    <li>Karczowanie pni i starych roślin</li>
+                    <li>Zamówienie ziemi urodzajnej</li>
+                    <li>Przekopanie terenu (traktorem/glebogryzarką)</li>
+                    <li>Modelowanie terenu (wyrównanie/pagórki)</li>
+                    <li>Montaż systemu drenażowego</li>
+                    <li>Budowa tarasu z deski kompozytowej</li>
+                    <li>Rozprowadzenie instalacji elektrycznej</li>
+                    <li>Montaż automatycznego nawadniania</li>
+                    <li>Montaż sterownika z Wi-Fi</li>
+                    <li>Montaż czujnika deszczu</li>
+                    <li>Ukrywanie przełączników</li>
+                    <li>Dobór i montaż zraszaczy</li>
+                    <li>Montaż eko-krat lub płyt ażurowych</li>
+                    <li>Sadzenie roślin (przygotowanie podłoża)</li>
+                    <li>Wyrównanie terenu (wałowanie)</li>
+                    <li>Zakładanie siatki przeciw kretom</li>
+                    <li>Montaż agrowłókniny przeciw chwastom</li>
+                    <li>Montaż eko-bordu (plastikowe obrzeża)</li>
+                    <li>Rozłożenie linii kroplującej</li>
+                    <li>Montaż oświetlenia ogrodowego</li>
+                    <li>Wypełnianie rabat korą</li>
+                    <li>Wypełnianie rabat grysem (20 rodzajów)</li>
+                    <li>Wykonanie trawnika (z rolki lub siewu)</li>
+                    <li>Układanie ścieżek w trawniku</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="content-block">
+            <h2>Często zadawane pytania (FAQ)</h2>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Jaki jest koszt założenia ogrodu?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Cena zależy od wielkości terenu, stanu wyjściowego, wybranych materiałów i zakresu prac. Standardowy ogród 250 m² kosztuje zazwyczaj od 25 000 zł netto. Oferujemy bezpłatną wycenę po wizycie na terenie.
+                    </div>
                 </div>
                 
-                <div class="process-step">
-                    <div class="step-number">4</div>
-                    <h3>Realizacja projektu</h3>
-                    <p>Nadzór nad pracami wykonawczymi i koordynacja wszystkich etapów realizacji.</p>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Ile trwa założenie ogrodu?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Czas realizacji zależy od wielkości i złożoności projektu. Orientacyjnie: ogród 250 m² - 1 tydzień, 500 m² - 2 tygodnie. Po wstępnej konsultacji podajemy dokładny harmonogram.
+                    </div>
                 </div>
                 
-                <div class="process-step">
-                    <div class="step-number">5</div>
-                    <h3>Odbior i gwarancja</h3>
-                    <p>Odbior końcowy, instrukcja pielęgnacji i gwarancja na wszystkie prace.</p>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Czy oferujecie gwarancję na prace?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Tak! Dajemy 2-letnią gwarancję na wszystkie wykonane prace oraz 1-sezonową gwarancję na przyjęcie się roślin. Dokumenty gwarancyjne otrzymujesz po zakończeniu prac.
+                    </div>
                 </div>
             </div>
         </div>
+
+      
     </section>
 
-    <!-- CTA SEKCJA -->
-    <section class="cta-section" id="contact-form">
+    <!-- CTA SECTION -->
+    <section class="cta-section" id="contact">
         <div class="container">
-            <h2>Zacznijmy Twój projekt już dziś!</h2>
-            <p>Skontaktuj się z nami, aby umówić się na bezpłatną konsultację i wycenę. Stworzymy dla Ciebie ogród, o którym marzysz.</p>
+            <h2>Zacznijmy Twój ogród już dziś!</h2>
+            <p>Umów się na bezpłatną konsultację i wycenę. Przyjedziemy, obejrzymy teren, omówimy Twoje potrzeby i przedstawimy szczegółowy plan działania.</p>
             <a href="/kontakt/" class="btn">Umów bezpłatną konsultację</a>
+            <p style="margin-top: 20px; color: rgba(255,255,255,0.8);">
+                lub zadzwoń: <a href="tel:+48668587665" style="color: #4CAF50; font-weight: 600;">+48 668 587 665</a>
+            </p>
         </div>
     </section>
 
-    <!-- PRZYCISK PRZEWIJANIA -->
-    <a href="#" class="scroll-top" id="scrollTop" aria-label="Przewiń do góry">
+    <!-- SCROLL TO TOP BUTTON -->
+    <a href="#" class="scroll-top" id="scrollTop">
         <i class="fas fa-chevron-up"></i>
     </a>
 
-    <!-- STOPKA -->
-    <footer class="service-footer">
+    <!-- FOOTER -->
+    <footer class="pricing-footer">
         <div class="container">
             <div class="footer-content">
                 <div class="footer-about">
                     <div class="footer-logo">Piękny <span>Ogród</span></div>
-                    <p>Specjalizujemy się w projektowaniu i zakładaniu ogrodów w Warszawie i okolicach. Tworzymy przestrzenie, w które chce się wracać.</p>
+                    <p>Profesjonalne usługi ogrodnicze od 2017 roku. Tworzymy i pielęgnujemy ogrody z pasją.</p>
                     <div class="footer-social">
                         <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
                         <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
@@ -675,42 +1050,52 @@
                 <div class="footer-links">
                     <h3>Nasze usługi</h3>
                     <ul>
-                        <li><a href="projektowanie-ogrodow"><i class="fas fa-chevron-right"></i> Projektowanie ogrodów</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Projektowanie ogrodów</a></li>
                         <li><a href="#"><i class="fas fa-chevron-right"></i> Zakładanie ogrodów</a></li>
                         <li><a href="#"><i class="fas fa-chevron-right"></i> Pielęgnacja ogrodów</a></li>
                         <li><a href="#"><i class="fas fa-chevron-right"></i> Systemy nawadniania</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Prace sezonowe</a></li>
                     </ul>
                 </div>
                 
                 <div class="footer-contact">
                     <h3>Kontakt</h3>
-                     <p><i class="fas fa-map-marker-alt"></i> ul. Optymistów 2, Warszawa</p>
+                    <p><i class="fas fa-map-marker-alt"></i> ul. Mozaikowa 18,  Warszawa</p>
                     <p><i class="fas fa-phone"></i> +48 668 587 665</p>
-                    <p><i class="fas fa-envelope"></i> sleir947@gmail.com</p>
+                    <p><i class="fas fa-envelope"></i> Sleir947@gmail.com</p>
                     <p><i class="fas fa-clock"></i> Pon-Pt: 8:00-18:00</p>
+                    <p><i class="fas fa-clock"></i> Sob: 9:00-14:00</p>
                 </div>
             </div>
             
             <div class="copyright">
-                <p>&copy; 2023 Piękny Ogród. Wszelkie prawa zastrzeżone.</p>
+                <p>&copy; 2025 Piękny Ogród. Wszelkie prawa zastrzeżone.</p>
             </div>
         </div>
     </footer>
 
     <script>
-        // PRZYCISK PRZEWIJANIA - LOGIKA
+        // SCROLL TO TOP BUTTON
         const scrollTopBtn = document.getElementById('scrollTop');
         
-        // POKAZYWANIE/UKRYWANIE PRZYCISKU PRZEWIJANIA
         window.addEventListener('scroll', function() {
             if (window.pageYOffset > 300) {
                 scrollTopBtn.classList.add('visible');
             } else {
                 scrollTopBtn.classList.remove('visible');
             }
+            
+            // Sticky header effect
+            const header = document.querySelector('.service-header');
+            if (window.pageYOffset > 50) {
+                header.style.boxShadow = '0 5px 20px rgba(0,0,0,0.1)';
+                header.style.padding = '10px 0';
+            } else {
+                header.style.boxShadow = '0 2px 20px rgba(0,0,0,0.08)';
+                header.style.padding = '20px 0';
+            }
         });
         
-        // PRZEWIJANIE DO GÓRY PO KLIKNIĘCIU
         scrollTopBtn.addEventListener('click', function(e) {
             e.preventDefault();
             window.scrollTo({
@@ -719,7 +1104,47 @@
             });
         });
         
-        // PŁYNNE PRZEWIJANIE DO ANCHORÓW
+        // SHOW/HIDE DETAILED STAGES
+        document.getElementById('showAllStages').addEventListener('click', function(e) {
+            e.preventDefault();
+            const list = document.getElementById('fullStagesList');
+            const isVisible = list.style.display === 'block';
+            
+            list.style.display = isVisible ? 'none' : 'block';
+            this.textContent = isVisible ? 'Zobacz wszystkie 26 etapów szczegółowo' : 'Ukryj szczegółową listę';
+            
+            if (!isVisible) {
+                list.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        });
+        
+        // FAQ TOGGLE
+        document.querySelectorAll('.faq-item').forEach(item => {
+            const question = item.querySelector('.faq-question');
+            const answer = item.querySelector('.faq-answer');
+            const icon = question.querySelector('i');
+            
+            question.addEventListener('click', function() {
+                const isActive = answer.classList.contains('active');
+                
+                // Close all other answers
+                document.querySelectorAll('.faq-answer').forEach(otherAnswer => {
+                    otherAnswer.classList.remove('active');
+                    otherAnswer.previousElementSibling.querySelector('i').style.transform = 'rotate(0deg)';
+                });
+                
+                // Toggle current answer
+                if (!isActive) {
+                    answer.classList.add('active');
+                    icon.style.transform = 'rotate(180deg)';
+                } else {
+                    answer.classList.remove('active');
+                    icon.style.transform = 'rotate(0deg)';
+                }
+            });
+        });
+        
+        // SMOOTH SCROLLING FOR ANCHOR LINKS
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function(e) {
                 const href = this.getAttribute('href');
@@ -741,47 +1166,109 @@
             });
         });
         
-        // ANIMACJA NAGŁÓWKA PRZY PRZEWIJANIU
-        window.addEventListener('scroll', function() {
-            const header = document.querySelector('.service-header');
-            if (window.scrollY > 100) {
-                header.style.boxShadow = '0 5px 20px rgba(0,0,0,0.1)';
-            } else {
-                header.style.boxShadow = '0 2px 20px rgba(0,0,0,0.08)';
-            }
-        });
-        
-        // ANIMACJA ELEMENTÓW PRZY PRZEWIJANIU
-        function animateOnScroll() {
-            const elements = document.querySelectorAll('.content-block, .process-step, .highlight-box');
+        // CAROUSEL FUNCTIONALITY
+        function initCarousel() {
+            const track = document.getElementById('carouselTrack');
+            const slides = document.querySelectorAll('.carousel-slide');
+            const prevBtn = document.querySelector('.carousel-prev');
+            const nextBtn = document.querySelector('.carousel-next');
+            const dotsContainer = document.getElementById('carouselDots');
             
-            elements.forEach(element => {
-                const elementPosition = element.getBoundingClientRect().top;
-                const screenPosition = window.innerHeight / 1.2;
+            if (!track || !slides.length) return;
+            
+            let currentSlide = 0;
+            const totalSlides = slides.length;
+            
+            // Create navigation dots
+            slides.forEach((_, index) => {
+                const dot = document.createElement('button');
+                dot.className = 'carousel-dot';
+                dot.setAttribute('aria-label', `Przejdź do slajdu ${index + 1}`);
+                dot.addEventListener('click', () => goToSlide(index));
                 
-                if (elementPosition < screenPosition) {
-                    element.style.opacity = '1';
-                    element.style.transform = 'translateY(0)';
-                }
+                if (index === 0) dot.classList.add('active');
+                dotsContainer.appendChild(dot);
             });
+            
+            const dots = document.querySelectorAll('.carousel-dot');
+            
+            function updateCarousel() {
+                track.style.transform = `translateX(-${currentSlide * 100}%)`;
+                
+                dots.forEach((dot, index) => {
+                    dot.classList.toggle('active', index === currentSlide);
+                });
+            }
+            
+            function goToSlide(slideIndex) {
+                currentSlide = slideIndex;
+                updateCarousel();
+            }
+            
+            function nextSlide() {
+                currentSlide = (currentSlide + 1) % totalSlides;
+                updateCarousel();
+            }
+            
+            function prevSlide() {
+                currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+                updateCarousel();
+            }
+            
+            prevBtn.addEventListener('click', prevSlide);
+            nextBtn.addEventListener('click', nextSlide);
+            
+            // Auto slide every 5 seconds
+            let autoSlideInterval = setInterval(nextSlide, 5000);
+            
+            // Pause auto slide on hover
+            const carouselContainer = document.querySelector('.carousel-container');
+            carouselContainer.addEventListener('mouseenter', () => {
+                clearInterval(autoSlideInterval);
+            });
+            
+            carouselContainer.addEventListener('mouseleave', () => {
+                autoSlideInterval = setInterval(nextSlide, 5000);
+            });
+            
+            // Touch swipe for mobile
+            let startX = 0;
+            let endX = 0;
+            
+            track.addEventListener('touchstart', (e) => {
+                startX = e.touches[0].clientX;
+                clearInterval(autoSlideInterval);
+            });
+            
+            track.addEventListener('touchmove', (e) => {
+                endX = e.touches[0].clientX;
+            });
+            
+            track.addEventListener('touchend', () => {
+                const threshold = 50;
+                
+                if (startX - endX > threshold) {
+                    nextSlide();
+                } else if (endX - startX > threshold) {
+                    prevSlide();
+                }
+                
+                autoSlideInterval = setInterval(nextSlide, 5000);
+            });
+            
+            // Keyboard navigation
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowLeft') prevSlide();
+                if (e.key === 'ArrowRight') nextSlide();
+            });
+            
+            updateCarousel();
         }
         
-        // UKRYCIE ELEMENTÓW PRZED ANIMACJĄ
-        document.querySelectorAll('.content-block, .process-step, .highlight-box').forEach(element => {
-            element.style.opacity = '0';
-            element.style.transform = 'translateY(30px)';
-            element.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        // Initialize carousel on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            initCarousel();
         });
-        
-        // WYKONANIE ANIMACJI
-        window.addEventListener('load', animateOnScroll);
-        window.addEventListener('scroll', animateOnScroll);
-        
-        // OPÓŹNIENIE DLA PRZYCISKU PRZEWIJANIA
-        setTimeout(() => {
-            scrollTopBtn.style.transition = 'all 0.3s ease';
-        }, 100);
     </script>
-    <script src="scroll-top.js"></script>
 </body>
 </html>
