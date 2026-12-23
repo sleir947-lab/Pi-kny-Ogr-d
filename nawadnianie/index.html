@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Automatyczne Nawadnianie - Cennik | Piękny Ogród</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* === STYLE GLOBALNE === */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9fbf9;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        h1, h2, h3, h4 {
+            color: #2d5c3d;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            text-align: center;
+        }
+        
+        h2 {
+            font-size: 2.2rem;
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+            padding-bottom: 20px;
+        }
+        
+        h2:after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 4px;
+            background-color: #4CAF50;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: #2d5c3d;
+            border-bottom: 2px solid #4CAF50;
+            padding-bottom: 10px;
+        }
+        
+        p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            color: #555;
+            line-height: 1.7;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: #4CAF50;
+            color: white;
+            padding: 16px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            text-align: center;
+        }
+        
+        .btn:hover {
+            background-color: #3d8b40;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+        
+        /* === НАГЛОВОК === */
+        .pricing-header {
+            background-color: white;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #2d5c3d;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            color: #4CAF50;
+            font-size: 1.8rem;
+        }
+        
+        .logo span {
+            color: #4CAF50;
+        }
+        
+        .back-link {
+            text-decoration: none;
+            color: #333;
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .back-link:hover {
+            color: #4CAF50;
+        }
+        
+        /* Мобильная навигация */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: #2d5c3d;
+            cursor: pointer;
+        }
+        
+        /* === ГЕРОЙ СЕКЦИЯ === */
+        .hero-section {
+            background: linear-gradient(rgba(45, 92, 61, 0.9), rgba(45, 92, 61, 0.85)), url('https://images.unsplash.com/photo-1562962236-1c0c0a8a1c6f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .hero-section h1 {
+            color: white;
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero-section p {
+            color: #eee;
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        /* === ОСНОВНОЙ КОНТЕНТ === */
+        .content-section {
+            padding: 60px 0;
+        }
+        
+        .content-block {
+            background-color: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            margin-bottom: 40px;
+        }
+        
+        /* === ТАБЛИЦЫ ЦЕН === */
+        .pricing-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+        
+        .pricing-table th {
+            background-color: #4CAF50;
+            color: white;
+            padding: 20px;
+            text-align: left;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        
+        .pricing-table td {
+            padding: 18px 20px;
+            border-bottom: 1px solid #eee;
+            vertical-align: top;
+        }
+        
+        .pricing-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .pricing-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        .pricing-table tr:hover {
+            background-color: #f0f7f0;
+        }
+        
+        .service-name {
+            font-weight: 600;
+            color: #2d5c3d;
+            font-size: 1.1rem;
+        }
+        
+        .service-desc {
+            color: #777;
+            font-size: 0.95rem;
+            margin-top: 5px;
+            line-height: 1.5;
+        }
+        
+        .price-cell {
+            text-align: right;
+            min-width: 180px;
+        }
+        
+        .price {
+            font-weight: 700;
+            color: #4CAF50;
+            font-size: 1.3rem;
+            display: block;
+        }
+        
+        .price-note {
+            font-size: 0.85rem;
+            color: #777;
+            margin-top: 3px;
+        }
+        
+        /* === КАЛЬКУЛЯТОР === */
+        .calculator-section {
+            background: linear-gradient(135deg, #f9fbf9 0%, #e8f5e9 100%);
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 40px;
+            border: 2px solid #4CAF50;
+        }
+        
+        .calc-inputs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 25px 0;
+        }
+        
+        .calc-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .calc-group label {
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #2d5c3d;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .calc-group input, .calc-group select {
+            padding: 14px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+            background-color: white;
+        }
+        
+        .calc-group input:focus, .calc-group select:focus {
+            outline: none;
+            border-color: #4CAF50;
+        }
+        
+        .calc-result {
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 25px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .estimated-price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #4CAF50;
+            margin: 15px 0;
+        }
+        
+        .cost-breakdown {
+            text-align: left;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        
+        /* === КАРТОЧКИ СИСТЕМ === */
+        .system-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 30px 0;
+        }
+        
+        .system-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border-top: 4px solid #4CAF50;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .system-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .system-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-align: center;
+            color: #4CAF50;
+        }
+        
+        .system-card h4 {
+            color: #2d5c3d;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .system-card ul {
+            padding-left: 20px;
+            list-style: none;
+        }
+        
+        .system-card li {
+            margin-bottom: 10px;
+            color: #555;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .system-card li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #4CAF50;
+            font-weight: bold;
+        }
+        
+        .system-card strong {
+            color: #4CAF50;
+        }
+        
+        /* === ПРЕИМУЩЕСТВА === */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 25px 0;
+        }
+        
+        .benefit-item {
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border-left: 4px solid #4CAF50;
+        }
+        
+        .benefit-icon {
+            font-size: 2rem;
+            color: #4CAF50;
+            min-width: 60px;
+            text-align: center;
+        }
+        
+        .benefit-content h5 {
+            color: #2d5c3d;
+            margin-bottom: 8px;
+            font-size: 1.2rem;
+        }
+        
+        /* === ЭТАПЫ УСТАНОВКИ === */
+        .installation-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            margin: 30px 0;
+        }
+        
+        .step {
+            display: flex;
+            align-items: flex-start;
+            gap: 25px;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border-left: 5px solid #4CAF50;
+        }
+        
+        .step-number {
+            background-color: #4CAF50;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        
+        .step-content h4 {
+            color: #2d5c3d;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+        
+        .step-content ul {
+            padding-left: 20px;
+            margin-top: 10px;
+            list-style: none;
+        }
+        
+        .step-content li {
+            margin-bottom: 8px;
+            color: #555;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .step-content li:before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: #4CAF50;
+            font-size: 1.5rem;
+            line-height: 1;
+        }
+        
+        /* === ВЫДЕЛЕННЫЙ БЛОК === */
+        .highlight-box {
+            background: rgba(76, 175, 80, 0.1);
+            padding: 30px;
+            border-radius: 10px;
+            margin: 30px 0;
+            border-left: 4px solid #4CAF50;
+            text-align: center;
+        }
+        
+        .highlight-box p {
+            font-size: 1.2rem;
+            color: #2d5c3d;
+            font-weight: 600;
+            margin: 0;
+        }
+        
+        /* === ФУТЕР === */
+        .pricing-footer {
+            background-color: #1a2e23;
+            color: white;
+            padding: 60px 0 30px;
+            margin-top: 50px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 25px;
+            color: white;
+        }
+        
+        .footer-logo span {
+            color: #4CAF50;
+        }
+        
+        .footer-about p {
+            color: #bbb;
+            margin-bottom: 25px;
+        }
+        
+        .footer-contact h3 {
+            color: white;
+            margin-bottom: 25px;
+            font-size: 1.4rem;
+        }
+        
+        .footer-contact p {
+            color: #bbb;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        
+        .footer-contact i {
+            color: #4CAF50;
+            margin-top: 3px;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #2d4a38;
+            color: #999;
+            font-size: 0.95rem;
+        }
+        
+        /* === ВСПЛЫВАЮЩАЯ КНОПКА WHATSAPP === */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background-color: #25D366;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.4);
+            z-index: 1000;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+        
+        .whatsapp-float:hover {
+            background-color: #1da851;
+            transform: scale(1.1);
+        }
+        
+        /* === RESPONSYWNOŚĆ === */
+        @media (max-width: 1200px) {
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 2rem; }
+        }
+        
+        @media (max-width: 992px) {
+            .hero-section h1 {
+                font-size: 2.5rem;
+            }
+            
+            .system-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .benefit-item {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .step {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 20px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                padding: 15px 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .back-link {
+                display: none;
+            }
+            
+            .mobile-back-link {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                text-decoration: none;
+                color: #333;
+                font-weight: 600;
+                padding: 10px 0;
+                border-bottom: 1px solid #eee;
+                margin-bottom: 10px;
+            }
+            
+            h1 { font-size: 2rem; }
+            h2 { font-size: 1.8rem; }
+            
+            .hero-section {
+                padding: 60px 0;
+            }
+            
+            .hero-section h1 {
+                font-size: 2rem;
+            }
+            
+            .content-block {
+                padding: 25px;
+            }
+            
+            .pricing-table {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            .pricing-table th, .pricing-table td {
+                padding: 15px;
+                font-size: 0.9rem;
+            }
+            
+            .system-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .calc-inputs {
+                grid-template-columns: 1fr;
+            }
+            
+            .step {
+                padding: 20px;
+            }
+            
+            .whatsapp-float {
+                bottom: 20px;
+                right: 20px;
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1 { font-size: 1.8rem; }
+            h2 { font-size: 1.6rem; }
+            
+            .hero-section h1 {
+                font-size: 1.8rem;
+            }
+            
+            .pricing-table th {
+                font-size: 0.85rem;
+                padding: 12px;
+            }
+            
+            .pricing-table td {
+                padding: 12px;
+                font-size: 0.85rem;
+            }
+            
+            .estimated-price {
+                font-size: 2rem;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+                padding: 14px 25px;
+            }
+            
+            .content-block {
+                padding: 20px;
+            }
+        }
+        
+        /* Анимации */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- НАГЛОВОК -->
+    <header class="pricing-header">
+        <div class="container header-container">
+            <a href="/" class="logo">
+                <i class="fas fa-leaf"></i>
+                <span>Piękny</span>Ogród
+            </a>
+            
+            <a href="/" class="back-link">
+                <i class="fas fa-arrow-left"></i>
+                Powrót do cennika głównego
+            </a>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- ГЕРОЙ СЕКЦИЯ -->
+    <section class="hero-section">
+        <div class="container">
+            <h1>Automatyczne Nawadnianie Ogrodu</h1>
+            <p>Profesjonalne systemy nawadniające dla Twojego ogrodu. Oszczędność wody, czasu i pieniędzy z gwarancją prawidłowego działania.</p>
+            <div style="margin-top: 30px;">
+                <a href="#calculator" class="btn">Oblicz koszt systemu</a>
+                <a href="#contact" class="btn" style="background-color: transparent; border: 2px solid white; margin-left: 15px;">Kontakt</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ОСНОВНОЙ КОНТЕНТ -->
+    <main class="container">
+        <!-- ВЫДЕЛЕННЫЙ БЛОК -->
+        <div class="highlight-box">
+            <p><i class="fas fa-check-circle" style="color: #4CAF50; margin-right: 10px;"></i> Darmowy projekt i wycena | Gwarancja 24 miesiące | Profesjonalny montaż</p>
+        </div>
+        
+        <!-- Мобильная ссылка назад -->
+        <a href="/" class="mobile-back-link" style="display: none;">
+            <i class="fas fa-arrow-left"></i>
+            Powrót do cennika głównego
+        </a>
+        
+        <!-- ЦЕННИК -->
+        <section class="content-section">
+            <div class="content-block">
+                <h2>Cennik Montażu Systemów Nawadniania</h2>
+                
+                <table class="pricing-table">
+                    <thead>
+                        <tr>
+                            <th width="60%">Usługa nawadniania</th>
+                            <th width="40%">Cena (od)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div class="service-name">Kompleksowy montaż systemu nawadniającego</div>
+                                <div class="service-desc">Projekt + materiały + montaż systemu automatycznego (sterownik, zraszacze, rury, czujnik deszczu)</div>
+                            </td>
+                            <td class="price-cell">
+                                <span class="price">od 25 zł/m²</span>
+                                <span class="price-note">przy powierzchni > 100m²</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="service-name">Montaż systemu dla małych ogrodów</div>
+                                <div class="service-desc">Do 100m²: podstawowy system z sterownikiem i zraszaczami wynurzalnymi</div>
+                            </td>
+                            <td class="price-cell">
+                                <span class="price">od 1 800 zł</span>
+                                <span class="price-note">kompletny system</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="service-name">Montaż systemu dla średnich ogrodów</div>
+                                <div class="service-desc">100-500m²: system z podziałem na sekcje, czujnik wilgotności, zraszacze rotacyjne</div>
+                            </td>
+                            <td class="price-cell">
+                                <span class="price">od 3 500 zł</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="service-name">Montaż systemu dla dużych ogrodów</div>
+                                <div class="service-desc">Powyżej 500m²: zaawansowany system z komputerem sterującym, sekcjami, czujnikami</div>
+                            </td>
+                            <td class="price-cell">
+                                <span class="price">od 6 000 zł</span>
+                                <span class="price-note">wycena indywidualna</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="service-name">System nawadniania kropelkowego</div>
+                                <div class="service-desc">Idealny do rabat, warzywników, żywopłotów: taśmy lub linie kroplujące</div>
+                            </td>
+                            <td class="price-cell">
+                                <span class="price">od 15 zł/mb</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="service-name">Dodanie sekcji do istniejącego systemu</div>
+                                <div class="service-desc">Rozbudowa obecnej instalacji o dodatkowe zraszacze lub sekcję</div>
+                            </td>
+                            <td class="price-cell">
+                                <span class="price">od 400 zł/sek.</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- КАЛЬКУЛЯТОР -->
+            <div class="calculator-section" id="calculator">
+                <h3>Kalkulator Kosztów Systemu Nawadniania</h3>
+                
+                <div class="calc-inputs">
+                    <div class="calc-group">
+                        <label for="garden-size"><i class="fas fa-ruler-combined"></i> Powierzchnia ogrodu (m²):</label>
+                        <input type="number" id="garden-size" min="50" max="5000" value="200" step="50">
+                    </div>
+                    
+                    <div class="calc-group">
+                        <label for="system-type"><i class="fas fa-cog"></i> Typ systemu:</label>
+                        <select id="system-type">
+                            <option value="basic">Podstawowy (zraszacze statyczne)</option>
+                            <option value="standard" selected>Standardowy (zraszacze rotacyjne + sterownik)</option>
+                            <option value="advanced">Zaawansowany (zraszacze + czujniki + WiFi)</option>
+                            <option value="drip">Nawadnianie kropelkowe</option>
+                        </select>
+                    </div>
+                    
+                    <div class="calc-group">
+                        <label for="terrain-type"><i class="fas fa-mountain"></i> Rodzaj terenu:</label>
+                        <select id="terrain-type">
+                            <option value="flat">Płaski, bez przeszkód</option>
+                            <option value="medium" selected>Średnio skomplikowany</option>
+                            <option value="complex">Złożony (skarpy, wiele stref)</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button onclick="calculateIrrigationCost()" class="btn" style="display: block; margin: 0 auto;">
+                    <i class="fas fa-calculator"></i> Oblicz Koszt Systemu
+                </button>
+                
+                <div class="calc-result" id="calc-result" style="display: none;">
+                    <h4>Szacunkowy Koszt Systemu Nawadniania</h4>
+                    <div class="estimated-price" id="estimated-price">0 zł</div>
+                    <p id="calc-details">Szacunkowa cena za kompleksowy system nawadniania</p>
+                    <div class="cost-breakdown" id="cost-breakdown"></div>
+                    <p style="font-size: 0.9rem; color: #777; margin-top: 15px;">
+                        <i class="fas fa-info-circle"></i> Cena orientacyjna. Dokładna wycena po bezpłatnym projekcie na miejscu.
+                    </p>
+                    <a href="https://wa.me/48668587665?text=Cześć,%20chciałbym%20zapytać%20o%20wycenę%20systemu%20nawadniania%20ogrodu" target="_blank" class="btn" style="margin-top: 20px; background-color: #25D366;">
+                        <i class="fab fa-whatsapp"></i> Zapytaj o szczegóły na WhatsApp
+                    </a>
+                </div>
+            </div>
+            
+            <!-- ТИПЫ СИСТЕМ -->
+            <div class="content-block">
+                <h3>Rodzaje Systemów Nawadniających</h3>
+                
+                <div class="system-cards">
+                    <div class="system-card fade-in">
+                        <div class="system-icon">
+                            <i class="fas fa-tint"></i>
+                        </div>
+                        <h4>System Podstawowy</h4>
+                        <ul>
+                            <li>Zraszacze statyczne</li>
+                            <li>Sterownik czasowy</li>
+                            <li>1-2 sekcje nawadniania</li>
+                            <li>Podstawowe materiały</li>
+                            <li>Do 150m² powierzchni</li>
+                            <li><strong>od 1 800 zł</strong></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="system-card fade-in">
+                        <div class="system-icon">
+                            <i class="fas fa-water"></i>
+                        </div>
+                        <h4>System Standardowy</h4>
+                        <ul>
+                            <li>Zraszacze rotacyjne</li>
+                            <li>Sterownik programowalny</li>
+                            <li>3-4 sekcje</li>
+                            <li>Czujnik deszczu</li>
+                            <li>Do 500m² powierzchni</li>
+                            <li><strong>od 3 500 zł</strong></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="system-card fade-in">
+                        <div class="system-icon">
+                            <i class="fas fa-wifi"></i>
+                        </div>
+                        <h4>System Zaawansowany</h4>
+                        <ul>
+                            <li>Zraszacze z regulacją</li>
+                            <li>Sterownik WiFi + aplikacja</li>
+                            <li>5+ sekcje</li>
+                            <li>Czujniki deszczu i wilgotności</li>
+                            <li>Powyżej 500m²</li>
+                            <li><strong>od 6 000 zł</strong></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ПРЕИМУЩЕСТВА -->
+            <div class="content-block">
+                <h3>Korzyści z Automatycznego Nawadniania</h3>
+                
+                <div class="benefits-grid">
+                    <div class="benefit-item fade-in">
+                        <div class="benefit-icon">
+                            <i class="fas fa-tint"></i>
+                        </div>
+                        <div class="benefit-content">
+                            <h5>Oszczędność wody do 50%</h5>
+                            <p>Precyzyjne dawkowanie wody wyłącznie tam, gdzie jest potrzebna</p>
+                        </div>
+                    </div>
+                    
+                    <div class="benefit-item fade-in">
+                        <div class="benefit-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="benefit-content">
+                            <h5>Oszczędność czasu</h5>
+                            <p>Brak konieczności ręcznego podlewania nawet podczas urlopu</p>
+                        </div>
+                    </div>
+                    
+                    <div class="benefit-item fade-in">
+                        <div class="benefit-icon">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <div class="benefit-content">
+                            <h5>Lepszy wzrost roślin</h5>
+                            <p>Optymalna ilość wody o właściwych porach dnia</p>
+                        </div>
+                    </div>
+                    
+                    <div class="benefit-item fade-in">
+                        <div class="benefit-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <div class="benefit-content">
+                            <h5>Sterowanie przez aplikację</h5>
+                            <p>Kontrola systemu z telefonu, nawet będąc poza domem</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ЭТАПЫ УСТАНОВКИ -->
+            <div class="content-block">
+                <h3>Etapy Montażu Systemu Nawadniania</h3>
+                
+                <div class="installation-steps">
+                    <div class="step fade-in">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>Bezpłatny projekt i wycena</h4>
+                            <p>Wizyta na miejscu, pomiary, analiza ukształtowania terenu, projekt systemu i szczegółowa wycena</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step fade-in">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>Przygotowanie terenu</h4>
+                            <ul>
+                                <li>Wytyczenie tras rur</li>
+                                <li>Wykopy pod instalację</li>
+                                <li>Przygotowanie przyłącza wodnego</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="step fade-in">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>Montaż systemu</h4>
+                            <ul>
+                                <li>Układanie rur PE/HDPE</li>
+                                <li>Montaż zraszaczy i dysz</li>
+                                <li>Instalacja elektrozaworów</li>
+                                <li>Podłączenie sterownika</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="step fade-in">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h4>Uruchomienie i szkolenie</h4>
+                            <ul>
+                                <li>Testowanie systemu</li>
+                                <li>Ustawienie programów nawadniania</li>
+                                <li>Szkolenie z obsługi</li>
+                                <li>Przekazanie dokumentacji</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ДОПОЛНИТЕЛЬНЫЕ УСЛУГИ -->
+            <div class="content-block">
+                <h3>Dodatkowe Usługi i Akcesoria</h3>
+                
+                <table class="pricing-table">
+                    <thead>
+                        <tr>
+                            <th width="60%">Element systemu / usługa</th>
+                            <th width="40%">Cena (od)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div class="service-name">Czujnik deszczu</div>
+                                <div class="service-desc">Automatyczne wyłączenie systemu podczas opadów, montaż i podłączenie</div>
+                            </td>
+                            <td class="price-cell">
+                                <span class="price">250 zł</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="service-name">Czujnik wilgotności gleby</div>
+                                <div class="service-desc">Pomiar wilgotności i automatyczne dostosowanie nawadniania</div>
+                            </td>
+                            <td class="price-cell">
+                                <span class="price">350 zł</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="service-name">Sterownik WiFi z aplikacją</div>
+                                <div class="service-desc">Sterowanie systemem z telefonu, zdalne programowanie</div>
+                            </td>
+                            <td class="price-cell">
+                                <span class="price">450 zł</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="service-name">Pompa zwiększająca ciśnienie</div>
+                                <div class="service-desc">Montaż pompy dla lepszej wydajności systemu</div>
+                            </td>
+                            <td class="price-cell">
+                                <span class="price">od 800 zł</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="service-name">Konserwacja sezonowa systemu</div>
+                                <div class="service-desc">Odpowietrzenie na wiosnę, zabezpieczenie na zimę</div>
+                            </td>
+                            <td class="price-cell">
+                                <span class="price">200 zł</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="service-name">Naprawa uszkodzonego systemu</div>
+                                <div class="service-desc">Lokalizacja i usunięcie awarii, wymiana uszkodzonych elementów</div>
+                            </td>
+                            <td class="price-cell">
+                                <span class="price">od 150 zł</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- ЧТО ВКЛЮЧЕНО В ЦЕНУ -->
+            <div class="content-block">
+                <h3>Co zawiera cena kompleksowego montażu?</h3>
+                
+                <div class="benefits-grid">
+                    <div class="benefit-item fade-in">
+                        <div class="benefit-icon">
+                            <i class="fas fa-drafting-compass"></i>
+                        </div>
+                        <div class="benefit-content">
+                            <h5>Projekt techniczny</h5>
+                            <p>Szczegółowy plan rozmieszczenia wszystkich elementów systemu</p>
+                        </div>
+                    </div>
+                    
+                    <div class="benefit-item fade-in">
+                        <div class="benefit-icon">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <div class="benefit-content">
+                            <h5>Materiały wysokiej jakości</h5>
+                            <p>Rury, zraszacze, sterowniki od sprawdzonych producentów</p>
+                        </div>
+                    </div>
+                    
+                    <div class="benefit-item fade-in">
+                        <div class="benefit-icon">
+                            <i class="fas fa-user-cog"></i>
+                        </div>
+                        <div class="benefit-content">
+                            <h5>Profesjonalny montaż</h5>
+                            <p>Wykonanie przez doświadczonych instalatorów</p>
+                        </div>
+                    </div>
+                    
+                    <div class="benefit-item fade-in">
+                        <div class="benefit-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div class="benefit-content">
+                            <h5>Gwarancja 24 miesiące</h5>
+                            <p>Gwarancja na materiały i wykonanie</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ФУТЕР -->
+    <footer class="pricing-footer" id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <div class="footer-logo">Piękny <span>Ogród</span></div>
+                    <p>Profesjonalne systemy nawadniania od 2017 roku. Montujemy i serwisujemy systemy z pasją.</p>
+                    
+                </div>
+                
+                <div class="footer-contact">
+                    <h3>Dane kontaktowe</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> ul. Mozaikowa 18, Warszawa</p>
+                    <p><i class="fas fa-phone"></i> +48 668 587 665</p>
+                    <p><i class="fas fa-envelope"></i> sleir947@gmail.com</p>
+                    <p><i class="fas fa-clock"></i> Pon-Pt: 9:00-18:00</p>
+                    <p><i class="fas fa-clock"></i> Sob: 10:00-15:00</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 Piękny Ogród. Wszelkie prawa zastrzeżone.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ВСПЛЫВАЮЩАЯ КНОПКА WHATSAPP -->
+    <a href="https://wa.me/48668587665?text=Cześć,%20chciałbym%20zapytać%20o%20wycenę%20systemu%20nawadniania%20ogrodu" target="_blank" class="whatsapp-float">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // === КАЛЬКУЛЯТОР СТОИМОСТИ СИСТЕМЫ ПОЛИВА ===
+        function calculateIrrigationCost() {
+            const size = parseInt(document.getElementById('garden-size').value) || 200;
+            const systemType = document.getElementById('system-type').value;
+            const terrainType = document.getElementById('terrain-type').value;
+            
+            const basePrices = {
+                'basic': 20,
+                'standard': 25,
+                'advanced': 35,
+                'drip': 15
+            };
+            
+            const systemNames = {
+                'basic': 'Podstawowy (zraszacze statyczne)',
+                'standard': 'Standardowy (zraszacze rotacyjne)',
+                'advanced': 'Zaawansowany (z WiFi i czujnikami)',
+                'drip': 'Nawadnianie kropelkowe'
+            };
+            
+            const terrainMultipliers = {
+                'flat': 1.0,
+                'medium': 1.2,
+                'complex': 1.5
+            };
+            
+            const terrainNames = {
+                'flat': 'płaski',
+                'medium': 'średnio skomplikowany',
+                'complex': 'złożony'
+            };
+            
+            let baseCost;
+            if (systemType === 'basic' && size < 100) {
+                baseCost = 1800;
+            } else if (systemType === 'standard' && size < 100) {
+                baseCost = 2500;
+            } else if (systemType === 'advanced' && size < 100) {
+                baseCost = 3500;
+            } else if (systemType === 'drip') {
+                const dripLength = size * 0.7;
+                baseCost = dripLength * basePrices[systemType];
+            } else {
+                baseCost = size * basePrices[systemType];
+            }
+            
+            let totalCost = baseCost * terrainMultipliers[terrainType];
+            totalCost = Math.round(totalCost / 100) * 100;
+            
+            const formattedCost = totalCost.toLocaleString('pl-PL');
+            
+            let costBreakdown = '';
+            if (systemType !== 'drip') {
+                costBreakdown = `
+                    <div style="background: #f9fbf9; padding: 15px; border-radius: 8px; margin: 10px 0; border-left: 4px solid #4CAF50;">
+                        <strong style="color: #2d5c3d;">Szczegóły kosztów:</strong><br>
+                        <i class="fas fa-tint"></i> System: ${systemNames[systemType]}<br>
+                        <i class="fas fa-ruler-combined"></i> Powierzchnia: ${size}m²<br>
+                        <i class="fas fa-mountain"></i> Teren: ${terrainNames[terrainType]}<br>
+                        <i class="fas fa-calculator"></i> Koszt podstawowy: ${Math.round(baseCost).toLocaleString('pl-PL')} zł<br>
+                        <i class="fas fa-chart-line"></i> Mnożnik terenu: ×${terrainMultipliers[terrainType].toFixed(1)}
+                    </div>
+                `;
+            }
+            
+            document.getElementById('estimated-price').textContent = formattedCost + ' zł';
+            
+            const detailsText = systemType === 'drip' 
+                ? `System nawadniania kroplowego dla ogrodu o powierzchni ${size}m² na terenie ${terrainNames[terrainType]}`
+                : `System ${systemNames[systemType]} dla ogrodu o powierzchni ${size}m² na terenie ${terrainNames[terrainType]}`;
+            
+            document.getElementById('calc-details').textContent = detailsText;
+            document.getElementById('cost-breakdown').innerHTML = costBreakdown;
+            document.getElementById('calc-result').style.display = 'block';
+            
+            document.getElementById('calc-result').scrollIntoView({ 
+                behavior: 'smooth', 
+                block: 'center' 
+            });
+        }
+        
+        // === АНИМАЦИЯ ПРИ ПРОКРУТКЕ ===
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.fade-in');
+            
+            elements.forEach(element => {
+                const elementPosition = element.getBoundingClientRect().top;
+                const screenPosition = window.innerHeight / 1.2;
+                
+                if (elementPosition < screenPosition) {
+                    element.classList.add('visible');
+                }
+            });
+        }
+        
+        // === ИНИЦИАЛИЗАЦИЯ ===
+        document.addEventListener('DOMContentLoaded', function() {
+            // Показать мобильную ссылку на маленьких экранах
+            if (window.innerWidth <= 768) {
+                document.querySelector('.mobile-back-link').style.display = 'flex';
+            }
+            
+            // Инициализация калькулятора
+            document.getElementById('garden-size').value = 200;
+            document.getElementById('system-type').value = 'standard';
+            document.getElementById('terrain-type').value = 'medium';
+            
+            // Автоматический расчет
+            document.getElementById('garden-size').addEventListener('change', function() {
+                if (this.value >= 50) {
+                    setTimeout(calculateIrrigationCost, 100);
+                }
+            });
+            
+            document.getElementById('system-type').addEventListener('change', function() {
+                if (document.getElementById('garden-size').value >= 50) {
+                    setTimeout(calculateIrrigationCost, 100);
+                }
+            });
+            
+            document.getElementById('terrain-type').addEventListener('change', function() {
+                if (document.getElementById('garden-size').value >= 50) {
+                    setTimeout(calculateIrrigationCost, 100);
+                }
+            });
+            
+            // Запустить анимацию при загрузке
+            setTimeout(calculateIrrigationCost, 500);
+            window.addEventListener('scroll', animateOnScroll);
+            animateOnScroll(); // Первоначальный вызов
+            
+            // Мобильное меню
+            document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+                window.history.back();
+            });
+        });
+        
+        // Адаптивность ссылки назад
+        window.addEventListener('resize', function() {
+            if (window.innerWidth <= 768) {
+                document.querySelector('.mobile-back-link').style.display = 'flex';
+            } else {
+                document.querySelector('.mobile-back-link').style.display = 'none';
+            }
+        });
+        
+        // Фиксация заголовка
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('.pricing-header');
+            if (window.scrollY > 100) {
+                header.style.boxShadow = '0 5px 20px rgba(0,0,0,0.1)';
+            } else {
+                header.style.boxShadow = '0 2px 20px rgba(0,0,0,0.08)';
+            }
+        });
+    </script>
+</body>
+</html>
