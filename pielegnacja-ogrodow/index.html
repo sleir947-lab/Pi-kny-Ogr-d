@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pielęgnacja ogrodów - Cennik | Piękny Ogród</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* === STYLE GLOBALNE === */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary-green: #2d5c3d;
+            --light-green: #4CAF50;
+            --dark-green: #1b4728;
+            --light-gray: #f9fbf9;
+            --dark-gray: #333;
+            --white: #ffffff;
+            --accent: #FF9800;
+            --shadow: rgba(45, 92, 61, 0.1);
+        }
+        
+        body {
+            line-height: 1.6;
+            color: var(--dark-gray);
+            background-color: var(--light-gray);
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* === ТЕКСТ === */
+        h1, h2, h3, h4 {
+            color: var(--primary-green);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            text-align: center;
+        }
+        
+        h2 {
+            font-size: 2.3rem;
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+            padding-bottom: 20px;
+        }
+        
+        h2:after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 4px;
+            background-color: var(--light-green);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+        
+       h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: #2d5c3d;
+            border-bottom: 2px solid #4CAF50;
+            padding-bottom: 10px;
+        }
+        
+        p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            color: #555;
+            line-height: 1.7;
+        }
+        
+        .lead {
+            font-size: 1.2rem;
+            color: #666;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 40px;
+        }
+        
+        /* === PRZYCISKI === */
+        .btn {
+            display: inline-block;
+            background-color: var(--light-green);
+            color: white;
+            padding: 14px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.2);
+        }
+        
+        .btn:hover {
+            background-color: var(--primary-green);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(45, 92, 61, 0.25);
+        }
+        
+        .btn-secondary {
+            background-color: transparent;
+            border: 2px solid var(--light-green);
+            color: var(--light-green);
+        }
+        
+        .btn-secondary:hover {
+            background-color: var(--light-green);
+            color: white;
+        }
+        
+        .btn-whatsapp {
+            background-color: #25D366;
+        }
+        
+        .btn-whatsapp:hover {
+            background-color: #1da851;
+        }
+        
+        /* === NAWIGACJA === */
+        .pricing-header {
+            background-color: var(--white);
+            box-shadow: 0 2px 20px var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary-green);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            color: var(--light-green);
+            font-size: 1.6rem;
+        }
+        
+        .logo span {
+            color: var(--light-green);
+        }
+        
+        .back-link {
+            text-decoration: none;
+            color: var(--dark-gray);
+            font-weight: 600;
+            font-size: 1rem;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .back-link:hover {
+            color: var(--light-green);
+        }
+        
+        /* === HERO SEKCJA === */
+     .pricing-hero {
+            background: linear-gradient(rgba(45, 92, 61, 0.9), rgba(45, 92, 61, 0.9)), url('');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .pricing-hero h1 {
+            color: white;
+            font-size: 3rem;
+            margin-bottom: 25px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .pricing-hero p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        /* === SEKCJE OGÓLNE === */
+        .section {
+            padding: 80px 0;
+        }
+        
+        .section-bg {
+            background-color: #f1f8f1;
+        }
+        
+        /* === KARTY USŁUG === */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .service-card {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border-top: 4px solid var(--light-green);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+        }
+        
+        .service-header {
+            padding: 25px 25px 15px;
+            text-align: center;
+            background: linear-gradient(to right, #f8fff8, #f0faf0);
+        }
+        
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--light-green);
+            margin-bottom: 15px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .service-card h3 {
+            margin-bottom: 10px;
+            color: var(--primary-green);
+            font-size: 1.4rem;
+        }
+        
+        .service-body {
+            padding: 0 25px 25px;
+        }
+        
+        .service-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .service-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+            position: relative;
+            padding-left: 30px;
+            color: #555;
+        }
+        
+        .service-list li:before {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            color: var(--light-green);
+            position: absolute;
+            left: 0;
+            top: 12px;
+        }
+        
+        .service-list li:last-child {
+            border-bottom: none;
+        }
+        
+        /* === SEKCJA Z OBRAZKIEM === */
+        .image-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            margin: 60px 0;
+        }
+        
+        .image-content img {
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            transition: transform 0.5s ease;
+        }
+        
+        .image-content img:hover {
+            transform: scale(1.02);
+        }
+        
+        .text-content h2 {
+            text-align: left;
+        }
+        
+        .text-content h2:after {
+            left: 0;
+            transform: none;
+        }
+        
+        /* === HARMONOGRAM === */
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .package-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 35px 30px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border: 2px solid #e8f5e9;
+        }
+        
+        .package-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+            border-color: var(--light-green);
+        }
+        
+        .package-icon {
+            font-size: 2.5rem;
+            color: var(--light-green);
+            margin-bottom: 20px;
+        }
+        
+        .package-features {
+            list-style: none;
+            padding: 0;
+            margin: 25px 0;
+            text-align: left;
+        }
+        
+        .package-features li {
+            padding: 10px 0;
+            border-bottom: 1px dashed #eee;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .package-features li:before {
+            content: '\f058';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            color: var(--light-green);
+            position: absolute;
+            left: 0;
+            top: 10px;
+        }
+        
+        .package-price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-green);
+            margin: 20px 0;
+        }
+        
+        /* === CTA SEKCJA === */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--dark-green) 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            border-radius: 15px;
+            margin: 80px 0;
+        }
+        
+        .cta-section h2 {
+            color: white;
+            margin-bottom: 30px;
+        }
+        
+        .cta-section h2:after {
+            background-color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .cta-section p {
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        /* === STOPKA === */
+		
+        .pricing-footer {
+           background-color: #1a2e23; /* Коричневый */
+            color: var(--white);
+            padding: 60px 0 30px;
+            margin-top: 80px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 60px;
+        }
+        
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 25px;
+            color: white;
+        }
+        
+        .footer-logo span {
+            color: var(--light-green);
+        }
+        
+        .footer-about p {
+            color: #bbb;
+            margin-bottom: 25px;
+        }
+        
+        .footer-links h3, .footer-contact h3 {
+            color: white;
+            margin-bottom: 30px;
+            font-size: 1.4rem;
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links ul li {
+            margin-bottom: 15px;
+        }
+        
+        .footer-links ul li a {
+            color: #bbb;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-links ul li a:hover {
+            color: var(--light-green);
+            padding-left: 5px;
+        }
+        
+        .footer-contact p {
+            color: #bbb;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        
+        .footer-contact i {
+            color: var(--light-green);
+            margin-top: 5px;
+            min-width: 20px;
+        }
+        
+        .footer-social {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        .footer-social a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+        
+        .footer-social a:hover {
+            background: var(--light-green);
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.95rem;
+        }
+        
+        /* === WHATSAPP === */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background-color: #25D366;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.4);
+            z-index: 1000;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+        
+        .whatsapp-float:hover {
+            background-color: #1da851;
+            transform: scale(1.1);
+        }
+        
+        /* === RESPONSYWNOŚĆ === */
+        @media (max-width: 1200px) {
+            h1 { font-size: 2.7rem; }
+            h2 { font-size: 2.2rem; }
+        }
+        
+        @media (max-width: 992px) {
+            .image-section {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .text-content h2 {
+                text-align: center;
+            }
+            
+            .text-content h2:after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            
+            .services-grid {
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                padding: 15px 0;
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            h1 { font-size: 2.2rem; }
+            h2 { font-size: 1.9rem; }
+            
+            .pricing-hero {
+                padding: 70px 0;
+            }
+            
+            .pricing-hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .section {
+                padding: 60px 0;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-buttons, .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .package-price {
+                font-size: 1.6rem;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .whatsapp-float {
+                bottom: 20px;
+                right: 20px;
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1 { font-size: 1.9rem; }
+            h2 { font-size: 1.7rem; }
+            
+            .pricing-hero h1 {
+                font-size: 1.9rem;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .service-card, .package-card {
+                padding: 25px 20px;
+            }
+            
+            .package-price {
+                font-size: 1.4rem;
+            }
+        }
+        
+        /* === ANIMACJE === */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.6s ease forwards;
+        }
+        
+        /* === DODATKOWE ELEMENTY === */
+        .badge {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        .highlight {
+            background-color: rgba(76, 175, 80, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid var(--light-green);
+            margin: 25px 0;
+        }
+		        /* === SEKCJA HERO === */
+        .hero {
+            position: relative;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://i.postimg.cc/52n3wB70/3.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            padding: 120px 0;
+        }
+        
+        .hero .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        
+        .hero-content h1 {
+            color: white;
+            font-size: 3.8rem;
+            margin-bottom: 25px;
+            line-height: 1.1;
+        }
+        
+        .hero-content p {
+            color: #eee;
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            max-width: 90%;
+        }
+        
+        .hero-cta {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .hero-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 50px;
+        }
+        
+        .stat-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            backdrop-filter: blur(5px);
+        }
+        
+        .stat-item h3 {
+            color: white;
+            font-size: 2.5rem;
+            margin-bottom: 5px;
+        }
+        
+        .stat-item p {
+            color: #ddd;
+            font-size: 1rem;
+            margin-bottom: 0;
+        }
+        
+        .hero-form {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+        
+        .hero-form h3 {
+            color: #2d5c3d;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 16px 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: #4CAF50;
+        }
+        
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+    </style>
+</head>
+<body>
+    <!-- NAGŁÓWEK -->
+    <header class="pricing-header">
+        <div class="container header-container">
+            <a href="/" class="logo">
+                <i class="fas fa-leaf"></i>
+                <span>Piękny</span>Ogród
+            </a>
+            
+            <a href="/" class="back-link">
+                <i class="fas fa-arrow-left"></i>
+                Powrót do strony głównej
+            </a>
+        </div>
+    </header>
+
+    <!-- HERO SEKCJA -->
+    <section class="pricing-hero">
+        <div class="container">
+            <h1>Profesjonalna Pielęgnacja Ogrodów</h1>
+            <p>Kompleksowa opieka nad Twoim zielonym zakątkiem. Zapewniamy regularną pielęgnację ogrodów, 
+               która zachowa ich piękno przez cały rok. Doświadczenie, pasja i indywidualne podejście.</p>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn">
+                    <i class="fas fa-calendar-check"></i> Umów Bezpłatną Wycenę
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEKCJA USŁUG -->
+    <section class="section" id="uslugi">
+        <div class="container">
+            <h2>Nasze Usługi Pielęgnacyjne</h2>
+            <p class="lead">Oferujemy pełen zakres usług, które utrzymają Twój ogród w doskonałej kondycji przez cały rok</p>
+            
+            <div class="services-grid">
+                <!-- Karta 1 -->
+                <div class="service-card fade-in">
+                    <div class="service-header">
+                        <div class="service-icon">
+                            <i class="fas fa-cut"></i>
+                        </div>
+                        <h3>Przycinanie i Formowanie</h3>
+                        <span class="badge">Najpopularniejsze</span>
+                    </div>
+                    <div class="service-body">
+                        <ul class="service-list">
+                            <li>Przycinanie drzew i krzewów ozdobnych</li>
+                            <li>Formowanie żywopłotów</li>
+                            <li>Usuwanie suchych i chorych gałęzi</li>
+                            <li>Korekta kształtu roślin</li>
+                            <li>Czyszczenie i pielęgnacja róż</li>
+                            <li>Pielęgnacja drzew owocowych</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Karta 2 -->
+                <div class="service-card fade-in">
+                    <div class="service-header">
+                        <div class="service-icon">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <h3>Pielęgnacja Trawnika</h3>
+                    </div>
+                    <div class="service-body">
+                        <ul class="service-list">
+                            <li>Regularne koszenie trawnika</li>
+                            <li>Aeracja i wertykulacja</li>
+                            <li>Nawożenie sezonowe</li>
+                            <li>Odkwaszanie i wapnowanie</li>
+                            <li>Zwalczanie chwastów i mchu</li>
+                            <li>Regeneracja uszkodzonych fragmentów</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Karta 3 -->
+                <div class="service-card fade-in">
+                    <div class="service-header">
+                        <div class="service-icon">
+                            <i class="fas fa-seedling"></i>
+                        </div>
+                        <h3>Ochrona Roślin</h3>
+                    </div>
+                    <div class="service-body">
+                        <ul class="service-list">
+                            <li>Diagnoza chorób roślin</li>
+                            <li>Zwalczanie szkodników</li>
+                            <li>Opryski ochronne</li>
+                            <li>Nawożenie dolistne</li>
+                            <li>Preparaty ekologiczne</li>
+                            <li>Programy ochrony roślin</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="services-grid" style="margin-top: 30px;">
+                <!-- Karta 4 -->
+                <div class="service-card fade-in">
+                    <div class="service-header">
+                        <div class="service-icon">
+                            <i class="fas fa-tint"></i>
+                        </div>
+                        <h3>Systemy Nawadniania</h3>
+                    </div>
+                    <div class="service-body">
+                        <ul class="service-list">
+                            <li>Projektowanie systemów nawadniających</li>
+                            <li>Montaż automatycznego nawadniania</li>
+                            <li>Konserwacja istniejących systemów</li>
+                            <li>Optymalizacja zużycia wody</li>
+                            <li>Zraszacze i linie kroplujące</li>
+                            <li>Systemy deszczowni</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Karta 5 -->
+                <div class="service-card fade-in">
+                    <div class="service-header">
+                        <div class="service-icon">
+                            <i class="fas fa-tree"></i>
+                        </div>
+                        <h3>Prace Sezonowe</h3>
+                    </div>
+                    <div class="service-body">
+                        <ul class="service-list">
+                            <li>Wiosenne porządki w ogrodzie</li>
+                            <li>Jesienne grabienie liści</li>
+                            <li>Przygotowanie roślin do zimy</li>
+                            <li>Bielenie pni drzew</li>
+                            <li>Zabezpieczanie roślin przed mrozem</li>
+                            <li>Sezonowe nawożenie</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Karta 6 -->
+                <div class="service-card fade-in">
+                    <div class="service-header">
+                        <div class="service-icon">
+                            <i class="fas fa-spa"></i>
+                        </div>
+                        <h3>Dodatkowe Usługi</h3>
+                    </div>
+                    <div class="service-body">
+                        <ul class="service-list">
+                            <li>Projektowanie małej architektury</li>
+                            <li>Zakładanie skalniaków</li>
+                            <li>Pielęgnacja oczek wodnych</li>
+                            <li>Świadectwo fitosanitarne</li>
+                            <li>Doradztwo ogrodnicze</li>
+                            <li>Projektowanie oświetlenia</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEKCJA Z OBRAZKIEM -->
+    <section class="section section-bg">
+        <div class="container">
+            <div class="image-section">
+                <div class="image-content">
+                    <img src="https://piekny-ogrod.wuaze.com/img/po.png" 
+                         alt="Profesjonalna pielęgnacja ogrodu">
+                </div>
+                <div class="text-content">
+                    <h2>Dlaczego Regularna Pielęgnacja?</h2>
+                    <p>Ogród to żywy organizm, który wymaga systematycznej opieki. Regularna pielęgnacja nie tylko zachowuje estetyczny wygląd ogrodu, ale także:</p>
+                    
+                    <div class="highlight">
+                        <p><strong>Zapobiega rozwojowi chorób</strong> - szybkie wykrywanie problemów pozwala na skuteczną reakcję</p>
+                    </div>
+                    
+                    <div class="highlight">
+                        <p><strong>Poprawia kondycję roślin</strong> - zdrowszy wzrost i obfitsze kwitnienie</p>
+                    </div>
+                    
+                    <div class="highlight">
+                        <p><strong>Oszczędza czas i pieniądze</strong> - regularna opieka jest tańsza niż naprawa zaniedbanego ogrodu</p>
+                    </div>
+                    
+                    <div class="highlight">
+                        <p><strong>Zwiększa wartość posesji</strong> - zadbany ogród to wizytówka domu i jego atut</p>
+                    </div>
+                    
+                    <p>Nasz zespół doświadczonych ogrodników z pasją i zaangażowaniem zadba o każdy detal Twojego ogrodu.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HARMONOGRAM -->
+    <section class="section" id="harmonogram">
+        <div class="container">
+            <h2>Elastyczne Pakiety Pielęgnacyjne</h2>
+            <p class="lead">Dostosujemy częstotliwość wizyt do potrzeb Twojego ogrodu</p>
+            
+            <div class="packages-grid">
+                <!-- Pakiet 1 -->
+                <div class="package-card">
+                    <div class="package-icon">
+                        <i class="fas fa-calendar-week"></i>
+                    </div>
+                    <h3>Pakiet Podstawowy</h3>
+                    <div class="package-price">od 299 zł / miesiąc</div>
+                    <p>Wizyty raz w miesiącu obejmujące podstawowe prace pielęgnacyjne</p>
+                    
+                    <ul class="package-features">
+                        <li>Koszenie trawnika</li>
+                        <li>Przycinanie krzewów</li>
+                        <li>Usuwanie chwastów</li>
+                        <li>Kontrola stanu roślin</li>
+                        <li>Podstawowe nawożenie</li>
+                    </ul>
+                    
+                    <a href="#contact" class="btn btn-secondary">Wybieram ten pakiet</a>
+                </div>
+                
+                <!-- Pakiet 2 -->
+                <div class="package-card">
+                    <div class="badge" style="margin-bottom: 20px;">NAJPOPULARNIEJSZE</div>
+                    <div class="package-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <h3>Pakiet Komfort</h3>
+                    <div class="package-price">od 499 zł / miesiąc</div>
+                    <p>Wizyty co 2 tygodnie z rozszerzonym zakresem prac</p>
+                    
+                    <ul class="package-features">
+                        <li>Wszystko z pakietu podstawowego</li>
+                        <li>Nawożenie sezonowe</li>
+                        <li>Pielęgnacja rabat kwiatowych</li>
+                        <li>Monitorowanie szkodników</li>
+                        <li>Ochrona roślin</li>
+                        <li>Doradztwo ogrodnicze</li>
+                    </ul>
+                    
+                    <a href="#contact" class="btn">Wybieram ten pakiet</a>
+                </div>
+                
+                <!-- Pakiet 3 -->
+                <div class="package-card">
+                    <div class="package-icon">
+                        <i class="fas fa-calendar-star"></i>
+                    </div>
+                    <h3>Pakiet Premium</h3>
+                    <div class="package-price">od 799 zł / miesiąc</div>
+                    <p>Kompleksowa opieka z cotygodniowymi wizytami</p>
+                    
+                    <ul class="package-features">
+                        <li>Wszystko z pakietu komfort</li>
+                        <li>Codzienne monitorowanie</li>
+                        <li>Priorytetowe wsparcie</li>
+                        <li>Projektowanie zmian</li>
+                        <li>Gwarancja satysfakcji</li>
+                        <li>Bezpłatne konsultacje</li>
+                    </ul>
+                    
+                    <a href="#contact" class="btn btn-secondary">Wybieram ten pakiet</a>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 50px;">
+                <p><strong>Oferujemy również wizyty jednorazowe oraz pakiety sezonowe dostosowane do indywidualnych potrzeb.</strong></p>
+            </div>
+        </div>
+    </section>
+
+ <!-- FORMULARZ KONTAKTOWY -->
+    <section id="contact">
+        <div class="container">
+            <div class="contact-form">
+                <h2>Skontaktuj się z nami</h2>
+                <form id="contactForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <input type="text" class="form-control" placeholder="Imię i nazwisko *" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <input type="tel" class="form-control" placeholder="Numer telefonu *" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <input type="email" class="form-control" placeholder="Adres e-mail">
+                    </div>
+                    
+                    <div class="form-group">
+                        <textarea class="form-control" placeholder="Wiadomość *" required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn form-btn">Wyślij zapytanie</button>
+                </form>
+            </div>
+        </div>
+    </section>
+            
+          
+        </div>
+    </section>
+
+    <!-- STOPKA -->
+    <footer class="pricing-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <div class="footer-logo">Piękny <span>Ogród</span></div>
+                    <p>Profesjonalne usługi ogrodnicze od 2017 roku. Tworzymy i pielęgnujemy ogrody z pasją, dbając o każdy detal.</p>
+                    <div class="footer-social">
+                        <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://tiktok.com" target="_blank"><i class="fab fa-tiktok"></i></a>
+                        <a href="https://youtube.com" target="_blank"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h3>Nasze usługi</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Projektowanie ogrodów</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Zakładanie ogrodów</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Pielęgnacja ogrodów</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Systemy nawadniania</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Prace sezonowe</a></li>
+                    </ul>
+                </div>
+                
+     <div class="footer-contact">
+                    <h3>Dane kontaktowe</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> ul. Mozaikowa 18,  Warszawa</p>
+                    <p><i class="fas fa-phone"></i> +48 668 587 665</p>
+                    <p><i class="fas fa-envelope"></i> sleir947@gmail.com</p>
+                    <p><i class="fas fa-clock"></i> Pon-Pt: 9:00-18:00</p>
+                    <p><i class="fas fa-clock"></i> Sob: 10:00-15:00</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 Piękny Ogród. Wszelkie prawa zastrzeżone.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WHATSAPP -->
+    <a href="https://wa.me/48668587665?text=Cześć,%20chciałbym%20zapytać%20o%20wycenę%20usług%20pielęgnacji%20ogrodu" 
+       target="_blank" 
+       class="whatsapp-float">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // Animacja pojawiania się elementów
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, observerOptions);
+
+        // Obserwuj wszystkie karty usług
+        document.querySelectorAll('.service-card, .package-card').forEach(card => {
+            observer.observe(card);
+        });
+
+        // Płynne przewijanie do sekcji
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    const headerHeight = document.querySelector('.pricing-header').offsetHeight;
+                    const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - headerHeight;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Efekt sticky header
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('.pricing-header');
+            if (window.scrollY > 100) {
+                header.style.boxShadow = '0 5px 20px rgba(0,0,0,0.1)';
+            } else {
+                header.style.boxShadow = '0 2px 20px rgba(0,0,0,0.08)';
+            }
+        });
+
+        // Obsługa kliknięcia WhatsApp
+        document.querySelector('.whatsapp-float').addEventListener('click', function(e) {
+            // Zapisujemy dane o konwersji
+            if (typeof gtag !== 'undefined') {
+                gtag('event', 'conversion', {
+                    'send_to': 'AW-123456789/ABC123',
+                    'value': 1.0,
+                    'currency': 'PLN'
+                });
+            }
+        });
+
+        // Inicjalizacja animacji
+        document.addEventListener('DOMContentLoaded', function() {
+            // Dodanie opóźnienia dla efektu sekwencyjnego pojawiania się
+            const cards = document.querySelectorAll('.service-card, .package-card');
+            cards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+            });
+        });
+    </script>
+</body>
+</html>
