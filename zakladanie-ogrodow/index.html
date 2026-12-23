@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kompleksowe Zakladanie Ogrodow - Piekny Ogrod</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            line-height: 1.6;
+            color: #333;
+            background-color: #fff;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        section {
+            padding: 80px 0;
+        }
+        
+        h1, h2, h3 {
+            color: #2d5c3d;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+        }
+        
+        h2 {
+            font-size: 2.5rem;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        h2:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background-color: #4CAF50;
+            bottom: 0;
+            left: 0;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: #4CAF50;
+            color: white;
+            padding: 16px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            background-color: #3d8b40;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+        
+        .btn-secondary {
+            background-color: transparent;
+            border: 2px solid #4CAF50;
+            color: #4CAF50;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #4CAF50;
+            color: white;
+        }
+        
+        /* HEADER */
+        .service-header {
+            background-color: white;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #2d5c3d;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            color: #4CAF50;
+        }
+        
+        .logo span {
+            color: #4CAF50;
+        }
+        
+        .back-link {
+            text-decoration: none;
+            color: #333;
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .back-link:hover {
+            color: #4CAF50;
+        }
+        
+        /* HERO SECTION */
+        .service-hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('/img/wodne_oczko.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+            padding: 100px 0;
+        }
+        
+        .service-hero h1 {
+            color: white;
+            font-size: 3.5rem;
+            margin-bottom: 25px;
+        }
+        
+        .service-hero p {
+            color: #eee;
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            max-width: 600px;
+        }
+        
+        /* CONTENT BLOCKS */
+        .content-block {
+            margin-bottom: 80px;
+        }
+        
+        .content-block p {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+        
+        /* BENEFITS */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .benefit-card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border-top: 4px solid #4CAF50;
+        }
+        
+        .benefit-card h3 {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+        
+        .benefit-icon {
+            color: #4CAF50;
+            font-size: 1.5rem;
+        }
+        
+        /* CAROUSEL */
+        .carousel-section {
+            padding: 80px 0;
+            background-color: #f9fbf9;
+        }
+
+        .carousel-container {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        .carousel-track {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+            height: 500px;
+        }
+
+        .carousel-slide {
+            min-width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .carousel-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .carousel-caption h3 {
+            color: white;
+            margin-bottom: 10px;
+            font-size: 1.5rem;
+        }
+
+        .carousel-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.8);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            color: #2d5c3d;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            transition: all 0.3s ease;
+        }
+
+        .carousel-nav:hover {
+            background: white;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .carousel-prev {
+            left: 20px;
+        }
+
+        .carousel-next {
+            right: 20px;
+        }
+
+        .carousel-dots {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 30px;
+        }
+
+        .carousel-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ddd;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .carousel-dot.active {
+            background: #4CAF50;
+            transform: scale(1.2);
+        }
+        
+        /* WORK STAGES */
+        .stages-timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 50px auto;
+        }
+        
+        .stage-item {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border-left: 4px solid #4CAF50;
+            position: relative;
+        }
+        
+        .stage-number {
+            position: absolute;
+            left: -15px;
+            top: 25px;
+            background: #4CAF50;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        /* FAQ */
+        .faq-container {
+            max-width: 800px;
+            margin: 40px auto 0;
+        }
+        
+        .faq-item {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .faq-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: #2d5c3d;
+        }
+        
+        .faq-answer {
+            margin-top: 15px;
+            color: #555;
+            display: none;
+        }
+        
+        .faq-answer.active {
+            display: block;
+        }
+        
+        /* TESTIMONIALS */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .testimonial-card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            color: #555;
+        }
+        
+        .testimonial-author {
+            font-weight: 600;
+            color: #2d5c3d;
+        }
+        
+        /* CTA SECTION */
+        .cta-section {
+            background: linear-gradient(135deg, #2d5c3d 0%, #1a2e23 100%);
+            color: white;
+            text-align: center;
+            padding: 100px 0;
+        }
+        
+        .cta-section h2 {
+            color: white;
+        }
+        
+        .cta-section h2:after {
+            background-color: #4CAF50;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        /* SCROLL TO TOP BUTTON */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: #4CAF50;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            text-decoration: none;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 9999;
+        }
+        
+        .scroll-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .scroll-top:hover {
+            background: #3d8b40;
+            transform: translateY(-5px);
+        }
+        
+        /* FOOTER */
+        footer {
+            background-color: #1a2e23;
+            color: white;
+            padding: 80px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 60px;
+        }
+        
+        .footer-logo {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 25px;
+            color: white;
+        }
+        
+        .footer-logo span {
+            color: #4CAF50;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid #2d4a38;
+            color: #999;
+        }
+        
+        /* RESPONSIVENESS */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            h2 {
+                font-size: 2rem;
+            }
+            
+            .service-hero {
+                padding: 70px 0;
+            }
+            
+            .service-hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .carousel-track {
+                height: 400px;
+            }
+            
+            .carousel-nav {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+            
+            .carousel-caption {
+                padding: 20px;
+            }
+            
+            .carousel-caption h3 {
+                font-size: 1.2rem;
+            }
+            
+            .scroll-top {
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .service-hero h1 {
+                font-size: 2rem;
+            }
+            
+            .carousel-track {
+                height: 300px;
+            }
+            
+            .carousel-nav {
+                width: 35px;
+                height: 35px;
+                font-size: 1rem;
+            }
+            
+            .carousel-caption h3 {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="service-header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-leaf"></i>
+                <span>Piekny</span>Ogród
+            </a>
+            <a href="index.html" class="back-link">
+                <i class="fas fa-arrow-left"></i>
+                Powrót do strony glównej
+            </a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="service-hero">
+        <div class="container">
+            <h1>Kompleksowe Zakladanie Ogrodów</h1>
+           <p>Tworzymy ogrody marzeń od podstaw. Od pustego terenu do gotowego miejsca do relaksu w ciagu kilku tygodni. Profesjonalne podejscie, doswiadczona ekipa i gwarancja satysfakcji.</p>
+            <a href="#contact" class="btn">Zamow bezplatna wycene</a>
+        </div>
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <section class="container">
+        <div class="content-block">
+            <h2>Tworzymy ogród Twoich marzen</h2>
+            <p>Budynek juz stoi, ale teren wokól jest pusty? To idealny moment, aby stworzyć wyjątkowy ogród - Twoja prywatna oaze spokoju. Miejsce, gdzie rano wypijesz kawę, a wieczorem odpoczniesz z rodzina. Przestrzeń, w której dzieci bedą bezpiecznie się bawić, a Ty znajdziesz chwilę wytchnienia.</p>
+            <p>Powierz nam swoj teren, a my w ciągu kilku tygodni przekształcimy go w piękny, funkcjonalny ogród, skrojony na miare Twoich potrzeb i marzeń.</p>
+        </div>
+
+        <div class="content-block">
+            <h2>Dlaczego warto wybrać nas?</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <h3><i class="fas fa-award benefit-icon"></i> Doswiadczenie</h3>
+                    <p>Ponad 8 lat doswiadczenia i setki zrealizowanych projektów. Wiemy, jak uniknąć blędow i wykonujemy pracę poprawnie za pierwszym razem.</p>
+                </div>
+                <div class="benefit-card">
+                    <h3><i class="fas fa-bolt benefit-icon"></i> Szybkść</h3>
+                    <p>Dobra organizacja pracy pozwala nam wykonać standardowy ogród (250 m2) w ciągu zaledwie 1 tygodnia. Szanujemy Twoj czas.</p>
+                </div>
+                <div class="benefit-card">
+                    <h3><i class="fas fa-tools benefit-icon"></i> Kompleksowość</h3>
+                    <p>Posiadamy cały niezbedny sprzęt i wspolpracujemy z najlepszymi dostawcami. Oferujemy pełny zakres uslug "pod klucz".</p>
+                </div>
+                <div class="benefit-card">
+                    <h3><i class="fas fa-seedling benefit-icon"></i> Jakość</h3>
+                    <p>Wykorzystujemy tylko materialy najwyzszej jakości od sprawdzonych producentów. Kazdy ogród dopracowujemy do perfekcji.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CAROUSEL SECTION -->
+    <section class="carousel-section">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 50px;">Nasze realizację - ogrody zalozone od podstaw</h2>
+            
+            <div class="carousel-container">
+                <!-- Navigation buttons -->
+                <button class="carousel-nav carousel-prev" aria-label="Poprzednie zdjecie">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                
+                <button class="carousel-nav carousel-next" aria-label="Nastepne zdjecie">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+                
+				
+				
+                <!-- Slides track -->
+                <div class="carousel-track" id="carouselTrack">
+				 <!-- Slide 0 -->
+                    <div class="carousel-slide">
+                        <img src="https://github.com/sleir947-svg/Piekny-Ogrod.github.io/blob/main/images/DSC_0320.JPG?raw=true" alt="Nowoczesny ogrod z tarasem" loading="lazy">
+                        <div class="carousel-caption">
+                            <h3>Rabaty kwiatowe z systemem kroplującym</h3>
+                            <p>Warszawa, Białołęka (osiedle) – | 2022</p>
+                        </div>
+                    </div>
+				
+                    <!-- Slide 1 -->
+                    <div class="carousel-slide">
+                        <img src="https://github.com/sleir947-svg/Piekny-Ogrod.github.io/blob/main/images/483538615_122115406064791383_1928862876881603438_n.jpg?raw=true" alt="Nowoczesny ogrod z tarasem" loading="lazy">
+                        <div class="carousel-caption">
+                            <h3>Trawnik z rolki - efekt natychmiastowy</h3>
+                            <p>Warszawa, Rodzinny Ogród Działkowy Perkuna | 2025</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Slide 2 -->
+                    <div class="carousel-slide">
+                        <img src="https://github.com/sleir947-svg/Piekny-Ogrod.github.io/blob/main/images/IMG_20250530_201930.jpg?raw=true" alt="Ogrod rodzinny z placem zabaw" loading="lazy">
+                        <div class="carousel-caption">
+                            <h3>Ogród rodzinny z placem zabaw dla dzieci</h3>
+                            <p>Warszawa, Wawer | 2024</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Slide 3 -->
+                    <div class="carousel-slide">
+                        <img src="https://github.com/sleir947-svg/Piekny-Ogrod.github.io/blob/main/images/IMG_20250510_161846.jpg?raw=true" alt="System automatycznego nawadniania" loading="lazy">
+                        <div class="carousel-caption">
+                            <h3>Zalożenie calego ogrodu od podstaw</h3>
+                            <p>Józefów | 2025</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Slide 4 -->
+                    <div class="carousel-slide">
+                        <img src="https://github.com/sleir947-svg/Piekny-Ogrod.github.io/blob/main/images/IMG_20250225_163333.jpg?raw=true" alt="Oswietlenie ogrodowe" loading="lazy">
+                        <div class="carousel-caption">
+                            <h3>Profesjonalne układanie kostki brukowej</h3>
+                            <p>Warszawa, Wilanów | 2025</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Slide 5 -->
+                    <div class="carousel-slide">
+                        <img src="https://github.com/sleir947-svg/Piekny-Ogrod.github.io/blob/main/images/IMG_20240907_141439.jpg?raw=true" alt="Trawnik z rolki" loading="lazy">
+                        <div class="carousel-caption">
+                            <h3>Trawnik z siewu - naturalny sposób</h3>
+                            <p>Konstancin-Jeziorna  | 2024</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Slide 6 -->
+                    <div class="carousel-slide">
+                        <img src="https://github.com/sleir947-svg/Piekny-Ogrod.github.io/blob/main/images/IMG_20240413_121502.jpg?raw=true" alt="Rabaty kwiatowe" loading="lazy">
+                        <div class="carousel-caption">
+                            <h3>Trawa z rolki razem systemem nawadniania</h3>
+                            <p>Warszawa, Wawer | 2024</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Navigation dots -->
+            <div class="carousel-dots" id="carouselDots">
+                <!-- Dots will be generated by JavaScript -->
+            </div>
+            
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="portfolio.html" class="btn btn-secondary">Zobacz wiecej realizacji w portfolio</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- WORK STAGES SECTION -->
+    <section class="container">
+        <div class="content-block">
+            <h2>Jakie sa etapy zakladania ogrodu?</h2>
+            <p>Nasz proces jest starannie zaplanowany i obejmuje wszystkie niezbedne kroki, aby Twoj ogrod byl piekny i funkcjonalny przez lata.</p>
+            
+            <div class="stages-timeline">
+                <!-- Stages 1-8 -->
+                <div class="stage-item">
+                    <div class="stage-number">1-8</div>
+                    <h3>Przygotowanie terenu</h3>
+                    <p>Zamowienie kontenera, koszenie, karczowanie, dostawa ziemi urodzajnej, przekopanie terenu, modelowanie uksztaltowania, montaz drenazu oraz budowa tarasu.</p>
+                </div>
+                
+                <!-- Stages 9-15 -->
+                <div class="stage-item">
+                    <div class="stage-number">9-15</div>
+                    <h3>Instalacje techniczne</h3>
+                    <p>Rozprowadzenie instalacji elektrycznej, montaz automatycznego nawadniania z sterownikiem Wi-Fi, czujnikiem deszczu oraz montaz eko-krat.</p>
+                </div>
+                
+                <!-- Stages 16-26 -->
+                <div class="stage-item">
+                    <div class="stage-number">16-26</div>
+                    <h3>Wykonczenie i nasadzenia</h3>
+                    <p>Sadzenie roslin, zakladanie trawnika (z rolki lub siewu), montaz oswietlenia, ukladanie sciezek oraz wszystkie prace wykonczeniowe.</p>
+                </div>
+            </div>
+            
+            <p style="text-align: center; margin-top: 30px;">
+                <a href="#full-stages" class="btn btn-secondary" id="showAllStages">Zobacz wszystkie 26 etapow szczegolowo</a>
+            </p>
+            
+            <!-- Detailed list (hidden by default) -->
+            <div id="fullStagesList" style="display: none; margin-top: 40px;">
+                <h3>Pelna lista 26 etapow prac:</h3>
+                <ol style="columns: 2; column-gap: 40px; margin-top: 20px;">
+                    <li>Zamowienie kontenera na odpady</li>
+                    <li>Koszenie trawnika i usuwanie zarosli</li>
+                    <li>Karczowanie pni i starych roslin</li>
+                    <li>Zamowienie ziemi urodzajnej</li>
+                    <li>Przekopanie terenu (traktorem/glebogryzarka)</li>
+                    <li>Modelowanie terenu (wyrownanie/pagorki)</li>
+                    <li>Montaz systemu drenazowego</li>
+                    <li>Budowa tarasu z deski kompozytowej</li>
+                    <li>Rozprowadzenie instalacji elektrycznej</li>
+                    <li>Montaz automatycznego nawadniania</li>
+                    <li>Montaz sterownika z Wi-Fi</li>
+                    <li>Montaz czujnika deszczu</li>
+                    <li>Ukrywanie przelacznikow</li>
+                    <li>Dobor i montaz zraszaczy</li>
+                    <li>Montaz eko-krat lub plyt azurowych</li>
+                    <li>Sadzenie roslin (przygotowanie podloza)</li>
+                    <li>Wyrownanie terenu (walowanie)</li>
+                    <li>Zakladanie siatki przeciw kretom</li>
+                    <li>Montaz agrowlokniny przeciw chwastom</li>
+                    <li>Montaz eko-bordu (plastikowe obrzeza)</li>
+                    <li>Rozlozenie linii kroplujacej</li>
+                    <li>Montaz oswietlenia ogrodowego</li>
+                    <li>Wypelnianie rabat kora</li>
+                    <li>Wypelnianie rabat grysem (20 rodzajow)</li>
+                    <li>Wykonanie trawnika (z rolki lub siewu)</li>
+                    <li>Ukladanie sciezek w trawniku</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="content-block">
+            <h2>Czesto zadawane pytania (FAQ)</h2>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Jaki jest koszt zalozenia ogrodu?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Cena zalezy od wielkosci terenu, stanu wyjsciowego, wybranych materialow i zakresu prac. Standardowy ogrod 250 m? kosztuje zazwyczaj od 25 000 zl netto. Oferujemy bezplatna wycene po wizycie na terenie.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Ile trwa zalozenie ogrodu?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Czas realizacji zalezy od wielkosci i zlozonosci projektu. Orientacyjnie: ogrod 250 m? - 1 tydzien, 500 m? - 2 tygodnie. Po wstepnej konsultacji podajemy dokladny harmonogram.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Czy oferujecie gwarancje na prace?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Tak! Dajemy 2-letnia gwarancje na wszystkie wykonane prace oraz 1-sezonowa gwarancje na przyjecie sie roslin. Dokumenty gwarancyjne otrzymujesz po zakonczeniu prac.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-block">
+            <h2>Opinie naszych Klientow</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "Profesjonalna, kompleksowa obsluga! Jestem zachwycona efektem. Udalo mi sie stworzyc ogrod marzen. Wszystko dopracowane w najmniejszym szczegole. Punktualni, rzetelni fachowcy."
+                    </div>
+                    <div class="testimonial-author">Aleksandra Zadura</div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "Korzystalismy z uslug przy fatalnym terenie - glina, gruz, chwasty. W 4 dni caly teren przeszedl metamorfoze. Wszystko sie przyjelo, rosnie pieknie. Kompleksowa obsluga i swietny kontakt."
+                    </div>
+                    <div class="testimonial-author">Mateusz Grzechocinski</div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "Ci faceci sa profesjonalistami! Cenia swoja prace, ale powinni. Z piaszczystego miejsca zrobili pelen zycia ogrod. Nie ma u nich 'nie da sie'. To jest cenne."
+                    </div>
+                    <div class="testimonial-author">Tom Ram</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="cta-section" id="contact">
+        <div class="container">
+            <h2>Zacznijmy Twoj ogrod juz dzis!</h2>
+            <p style="max-width: 700px; margin: 0 auto 40px; color: #ddd;">
+                Umow sie na bezplatna konsultacje i wycene. Przyjedziemy, obejrzymy teren, omowimy Twoje potrzeby i przedstawimy szczegolowy plan dzialania.
+            </p>
+            <a href="contact.html" class="btn">Umow bezplatna konsultacje</a>
+            <p style="margin-top: 20px; color: #bbb;">
+                lub zadzwon: <a href="tel:+48123456789" style="color: #4CAF50; font-weight: 600;">+48 123 456 789</a>
+            </p>
+        </div>
+    </section>
+
+    <!-- SCROLL TO TOP BUTTON -->
+    <a href="#" class="scroll-top" id="scrollTop">
+        <i class="fas fa-chevron-up"></i>
+    </a>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <div class="footer-logo">Piekny <span>Ogrod</span></div>
+                    <p style="color: #bbb; margin-bottom: 25px;">
+                        Kompleksowe zakladanie i pielegnacja ogrodow w Warszawie i okolicach. Tworzymy przestrzenie, w ktore chce sie wracac.
+                    </p>
+                </div>
+                
+                <div>
+                    <h3 style="color: white; margin-bottom: 20px;">Kontakt</h3>
+                    <p style="color: #bbb; margin-bottom: 15px;">
+                        <i class="fas fa-map-marker-alt" style="color: #4CAF50; margin-right: 10px;"></i>
+                        ul. Ogrodowa 15, 00-001 Warszawa
+                    </p>
+                    <p style="color: #bbb; margin-bottom: 15px;">
+                        <i class="fas fa-phone" style="color: #4CAF50; margin-right: 10px;"></i>
+                        +48 123 456 789
+                    </p>
+                    <p style="color: #bbb;">
+                        <i class="fas fa-envelope" style="color: #4CAF50; margin-right: 10px;"></i>
+                        zakladanie@pieknyogrod.pl
+                    </p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Piekny Ogrod. Wszelkie prawa zastrzezone.</p>
+            </div>
+        </div>
+    </footer>
+
+   <script>
+    // SCROLL TO TOP BUTTON
+    const scrollTopBtn = document.getElementById('scrollTop');
+    
+    window.addEventListener('scroll', function() {
+        if (window.pageYOffset > 300) {
+            scrollTopBtn.classList.add('visible');
+        } else {
+            scrollTopBtn.classList.remove('visible');
+        }
+    });
+    
+    scrollTopBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    });
+    
+    // SHOW/HIDE DETAILED STAGES
+    document.getElementById('showAllStages').addEventListener('click', function(e) {
+        e.preventDefault();
+        const list = document.getElementById('fullStagesList');
+        const isVisible = list.style.display === 'block';
+        
+        list.style.display = isVisible ? 'none' : 'block';
+        this.textContent = isVisible ? 'Zobacz wszystkie 26 etapów szczegółowo' : 'Ukryj szczegółową listę';
+        
+        if (!isVisible) {
+            list.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+    });
+    
+    // FAQ TOGGLE
+    document.querySelectorAll('.faq-item').forEach(item => {
+        item.addEventListener('click', function() {
+            const answer = this.querySelector('.faq-answer');
+            const icon = this.querySelector('.fa-chevron-down');
+            
+            // Закриваємо всі інші відкриті відповіді
+            document.querySelectorAll('.faq-answer').forEach(otherAnswer => {
+                if (otherAnswer !== answer) {
+                    otherAnswer.classList.remove('active');
+                }
+            });
+            
+            document.querySelectorAll('.fa-chevron-down').forEach(otherIcon => {
+                if (otherIcon !== icon) {
+                    otherIcon.style.transform = 'rotate(0deg)';
+                }
+            });
+            
+            // Перемикаємо поточну
+            answer.classList.toggle('active');
+            icon.style.transform = answer.classList.contains('active') 
+                ? 'rotate(180deg)' 
+                : 'rotate(0deg)';
+        });
+    });
+    
+    // SMOOTH SCROLLING FOR ANCHOR LINKS
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const href = this.getAttribute('href');
+            
+            if (href === '#' || href.startsWith('http')) return;
+            
+            e.preventDefault();
+            
+            const targetElement = document.querySelector(href);
+            if (targetElement) {
+                const headerHeight = document.querySelector('.service-header').offsetHeight;
+                const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - headerHeight;
+                
+                window.scrollTo({
+                    top: targetPosition,
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+    
+    // CAROUSEL FUNCTIONALITY
+    function initCarousel() {
+        const track = document.getElementById('carouselTrack');
+        const slides = document.querySelectorAll('.carousel-slide');
+        const prevBtn = document.querySelector('.carousel-prev');
+        const nextBtn = document.querySelector('.carousel-next');
+        const dotsContainer = document.getElementById('carouselDots');
+        
+        if (!track || !slides.length) return; // Якщо каруселі немає, виходимо
+        
+        let currentSlide = 0;
+        const totalSlides = slides.length;
+        
+        // Створюємо точки навігації
+        slides.forEach((_, index) => {
+            const dot = document.createElement('button');
+            dot.className = 'carousel-dot';
+            dot.setAttribute('aria-label', `Przejdź do slajdu ${index + 1}`);
+            dot.addEventListener('click', () => goToSlide(index));
+            
+            if (index === 0) dot.classList.add('active');
+            dotsContainer.appendChild(dot);
+        });
+        
+        const dots = document.querySelectorAll('.carousel-dot');
+        
+        // Функція для оновлення позиції каруселі
+        function updateCarousel() {
+            track.style.transform = `translateX(-${currentSlide * 100}%)`;
+            
+            // Оновлюємо активну точку
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+        }
+        
+        // Функція переходу до конкретного слайду
+        function goToSlide(slideIndex) {
+            currentSlide = slideIndex;
+            updateCarousel();
+        }
+        
+        // Наступний слайд
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateCarousel();
+        }
+        
+        // Попередній слайд
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            updateCarousel();
+        }
+        
+        // Обробники подій для кнопок
+        prevBtn.addEventListener('click', prevSlide);
+        nextBtn.addEventListener('click', nextSlide);
+        
+        // Автоматична зміна слайдів кожні 5 секунд
+        let autoSlideInterval = setInterval(nextSlide, 5000);
+        
+        // Зупинка авто-прокрутки при наведенні
+        const carouselContainer = document.querySelector('.carousel-container');
+        carouselContainer.addEventListener('mouseenter', () => {
+            clearInterval(autoSlideInterval);
+        });
+        
+        carouselContainer.addEventListener('mouseleave', () => {
+            autoSlideInterval = setInterval(nextSlide, 5000);
+        });
+        
+        // Свайп для мобільних пристроїв
+        let startX = 0;
+        let endX = 0;
+        
+        track.addEventListener('touchstart', (e) => {
+            startX = e.touches[0].clientX;
+            clearInterval(autoSlideInterval);
+        });
+        
+        track.addEventListener('touchmove', (e) => {
+            endX = e.touches[0].clientX;
+        });
+        
+        track.addEventListener('touchend', () => {
+            const threshold = 50;
+            
+            if (startX - endX > threshold) {
+                // Свайп вліво = наступний слайд
+                nextSlide();
+            } else if (endX - startX > threshold) {
+                // Свайп вправо = попередній слайд
+                prevSlide();
+            }
+            
+            autoSlideInterval = setInterval(nextSlide, 5000);
+        });
+        
+        // Клавіатурна навігація
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') prevSlide();
+            if (e.key === 'ArrowRight') nextSlide();
+        });
+        
+        // Ініціалізація
+        updateCarousel();
+    }
+    
+    // Ініціалізуємо карусель при завантаженні сторінки
+    document.addEventListener('DOMContentLoaded', function() {
+        initCarousel();
+    });
+</script>
+<script src="scroll-top.js"></script>
