@@ -69,12 +69,24 @@
             </div>
             <div class="hero-form">
                 <h3>Formularz konsultacyjny</h3>
-                <form id="consultationForm">
-                    <div class="form-group"><input type="text" class="form-control" placeholder="Twoje imię i nazwisko" required></div>
-                    <div class="form-group"><input type="tel" class="form-control" placeholder="Numer telefonu" required></div>
-                    <div class="form-group"><textarea class="form-control" placeholder="Opisz swój projekt (opcjonalnie)"></textarea></div>
-                    <button type="submit" class="btn form-btn">Wyślij zapytanie</button>
-                </form>
+                <form action="https://formsubmit.co/sleir947@gmail.com" method="POST" id="consultationForm">
+    <div class="form-group">
+        <input type="text" name="Imię i nazwisko" class="form-control" placeholder="Twoje imię i nazwisko" required>
+    </div>
+    <div class="form-group">
+        <input type="tel" name="Telefon" class="form-control" placeholder="Numer telefonu" required>
+    </div>
+    <div class="form-group">
+        <textarea name="Wiadomość" class="form-control" placeholder="Opisz swój projekt (opcjonalnie)"></textarea>
+    </div>
+    <button type="submit" class="btn form-btn">Wyślij zapytanie</button>
+
+    <!-- приховані налаштування -->
+    <input type="hidden" name="_subject" value="Nowe zapytanie z formularza konsultacyjnego">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_next" value="https://https://piekny-ogrod.garden/dziekujemy.html">
+</form>
             </div>
         </div>
     </section>
@@ -340,18 +352,17 @@
             });
         });
         
-        // Обработка форм
-        const forms = document.querySelectorAll('form');
-        forms.forEach(form => {
-            form.addEventListener('submit', function(e) {
-                e.preventDefault();
-                
-                // Здесь обычно отправляем данные на сервер
-                // Пока показываем сообщение
-                alert('Dziękujemy! Twoja wiadomość została wysłana. Skontaktujemy się z Tobą w najbliższym czasie.');
-                this.reset();
-            });
+    // Форми з action — нехай відправляються природно
+document.querySelectorAll('form').forEach(form => {
+    // тільки якщо у форми НЕМАЄ action — тоді блокуємо
+    if (!form.getAttribute('action')) {
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Dziękujemy! Twoja wiadomość została wysłana.');
+            this.reset();
         });
+    }
+});
         
         // Плавная прокрутка
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
