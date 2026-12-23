@@ -118,9 +118,6 @@
         }
         
         /* HEADER */
-		.service-hero {
-    margin-bottom: 60px;
-}
         .service-header {
             background-color: var(--white);
             box-shadow: 0 2px 20px rgba(0,0,0,0.08);
@@ -180,6 +177,8 @@
             display: flex;
             align-items: center;
             padding: 100px 0;
+            text-align: center;
+            margin-bottom: 60px;
         }
         
         .service-hero h1 {
@@ -195,6 +194,8 @@
             margin-bottom: 40px;
             max-width: 600px;
             line-height: 1.7;
+            margin-left: auto;
+            margin-right: auto;
         }
         
         /* CONTENT BLOCKS */
@@ -207,6 +208,26 @@
             color: #555;
             margin-bottom: 20px;
             line-height: 1.7;
+        }
+        
+        /* Центрування першого текстового блоку під hero */
+        .service-hero + section.container .content-block:first-child {
+            text-align: center;
+        }
+        
+        .service-hero + section.container .content-block:first-child p {
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .service-hero + section.container .content-block:first-child h2 {
+            text-align: center;
+        }
+        
+        .service-hero + section.container .content-block:first-child h2:after {
+            left: 50%;
+            transform: translateX(-50%);
         }
         
         /* BENEFITS */
@@ -549,7 +570,7 @@
         
         /* FOOTER */
         .pricing-footer {
-                 background-color: #1a2e23; 
+            background-color: #1a2e23; 
             color: var(--white);
             padding: 80px 0 30px;
             margin-top: 80px;
@@ -776,7 +797,7 @@
 <body>
     <!-- HEADER -->
    
-    <header class="pricing-header">
+    <header class="pricing-header service-header">
         <div class="container header-container">
             <a href="/" class="logo">
                 <i class="fas fa-leaf"></i>
@@ -999,289 +1020,4 @@
                         <i class="fas fa-chevron-down"></i>
                     </div>
                     <div class="faq-answer">
-                        Cena zależy od wielkości terenu, stanu wyjściowego, wybranych materiałów i zakresu prac. Standardowy ogród 250 m² kosztuje zazwyczaj od 25 000 zł netto. Oferujemy bezpłatną wycenę po wizycie na terenie.
-                    </div>
-                </div>
-                
-                <div class="faq-item">
-                    <div class="faq-question">
-                        Ile trwa założenie ogrodu?
-                        <i class="fas fa-chevron-down"></i>
-                    </div>
-                    <div class="faq-answer">
-                        Czas realizacji zależy od wielkości i złożoności projektu. Orientacyjnie: ogród 250 m² - 1 tydzień, 500 m² - 2 tygodnie. Po wstępnej konsultacji podajemy dokładny harmonogram.
-                    </div>
-                </div>
-                
-                <div class="faq-item">
-                    <div class="faq-question">
-                        Czy oferujecie gwarancję na prace?
-                        <i class="fas fa-chevron-down"></i>
-                    </div>
-                    <div class="faq-answer">
-                        Tak! Dajemy 2-letnią gwarancję na wszystkie wykonane prace oraz 1-sezonową gwarancję na przyjęcie się roślin. Dokumenty gwarancyjne otrzymujesz po zakończeniu prac.
-                    </div>
-                </div>
-            </div>
-        </div>
-
-      
-    </section>
-
-    <!-- CTA SECTION -->
-    <section class="cta-section" id="contact">
-        <div class="container">
-            <h2>Zacznijmy Twój ogród już dziś!</h2>
-            <p>Umów się na bezpłatną konsultację i wycenę. Przyjedziemy, obejrzymy teren, omówimy Twoje potrzeby i przedstawimy szczegółowy plan działania.</p>
-            <a href="/kontakt/" class="btn">Umów bezpłatną konsultację</a>
-            <p style="margin-top: 20px; color: rgba(255,255,255,0.8);">
-                lub zadzwoń: <a href="tel:+48668587665" style="color: #4CAF50; font-weight: 600;">+48 668 587 665</a>
-            </p>
-        </div>
-    </section>
-
-    <!-- SCROLL TO TOP BUTTON -->
-    <a href="#" class="scroll-top" id="scrollTop">
-        <i class="fas fa-chevron-up"></i>
-    </a>
-
-    <!-- FOOTER -->
-    <footer class="pricing-footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-about">
-                    <div class="footer-logo">Piękny <span>Ogród</span></div>
-                    <p>Profesjonalne usługi ogrodnicze od 2017 roku. Tworzymy i pielęgnujemy ogrody z pasją.</p>
-                    <div class="footer-social">
-                        <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
-                        <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
-                        <a href="https://tiktok.com" target="_blank"><i class="fab fa-tiktok"></i></a>
-                        <a href="https://youtube.com" target="_blank"><i class="fab fa-youtube"></i></a>
-                    </div>
-                </div>
-                
-                <div class="footer-links">
-                    <h3>Nasze usługi</h3>
-                    <ul>
-                        <li><a href="#"><i class="fas fa-chevron-right"></i> Projektowanie ogrodów</a></li>
-                        <li><a href="#"><i class="fas fa-chevron-right"></i> Zakładanie ogrodów</a></li>
-                        <li><a href="#"><i class="fas fa-chevron-right"></i> Pielęgnacja ogrodów</a></li>
-                        <li><a href="#"><i class="fas fa-chevron-right"></i> Systemy nawadniania</a></li>
-                        <li><a href="#"><i class="fas fa-chevron-right"></i> Prace sezonowe</a></li>
-                    </ul>
-                </div>
-                
-                <div class="footer-contact">
-                    <h3>Kontakt</h3>
-                    <p><i class="fas fa-map-marker-alt"></i> ul. Optymistów 2,  Warszawa</p>
-                    <p><i class="fas fa-phone"></i> +48 668 587 665</p>
-                    <p><i class="fas fa-envelope"></i> Sleir947@gmail.com</p>
-                    <p><i class="fas fa-clock"></i> Pon-Pt: 8:00-18:00</p>
-                    <p><i class="fas fa-clock"></i> Sob: 9:00-14:00</p>
-                </div>
-            </div>
-            
-            <div class="copyright">
-                <p>&copy; 2025 Piękny Ogród. Wszelkie prawa zastrzeżone.</p>
-            </div>
-        </div>
-    </footer>
-
-    <script>
-        // SCROLL TO TOP BUTTON
-        const scrollTopBtn = document.getElementById('scrollTop');
-        
-        window.addEventListener('scroll', function() {
-            if (window.pageYOffset > 300) {
-                scrollTopBtn.classList.add('visible');
-            } else {
-                scrollTopBtn.classList.remove('visible');
-            }
-            
-            // Sticky header effect
-            const header = document.querySelector('.service-header');
-            if (window.pageYOffset > 50) {
-                header.style.boxShadow = '0 5px 20px rgba(0,0,0,0.1)';
-                header.style.padding = '10px 0';
-            } else {
-                header.style.boxShadow = '0 2px 20px rgba(0,0,0,0.08)';
-                header.style.padding = '20px 0';
-            }
-        });
-        
-        scrollTopBtn.addEventListener('click', function(e) {
-            e.preventDefault();
-            window.scrollTo({
-                top: 0,
-                behavior: 'smooth'
-            });
-        });
-        
-        // SHOW/HIDE DETAILED STAGES
-        document.getElementById('showAllStages').addEventListener('click', function(e) {
-            e.preventDefault();
-            const list = document.getElementById('fullStagesList');
-            const isVisible = list.style.display === 'block';
-            
-            list.style.display = isVisible ? 'none' : 'block';
-            this.textContent = isVisible ? 'Zobacz wszystkie 26 etapów szczegółowo' : 'Ukryj szczegółową listę';
-            
-            if (!isVisible) {
-                list.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-            }
-        });
-        
-        // FAQ TOGGLE
-        document.querySelectorAll('.faq-item').forEach(item => {
-            const question = item.querySelector('.faq-question');
-            const answer = item.querySelector('.faq-answer');
-            const icon = question.querySelector('i');
-            
-            question.addEventListener('click', function() {
-                const isActive = answer.classList.contains('active');
-                
-                // Close all other answers
-                document.querySelectorAll('.faq-answer').forEach(otherAnswer => {
-                    otherAnswer.classList.remove('active');
-                    otherAnswer.previousElementSibling.querySelector('i').style.transform = 'rotate(0deg)';
-                });
-                
-                // Toggle current answer
-                if (!isActive) {
-                    answer.classList.add('active');
-                    icon.style.transform = 'rotate(180deg)';
-                } else {
-                    answer.classList.remove('active');
-                    icon.style.transform = 'rotate(0deg)';
-                }
-            });
-        });
-        
-        // SMOOTH SCROLLING FOR ANCHOR LINKS
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                const href = this.getAttribute('href');
-                
-                if (href === '#' || href.startsWith('http')) return;
-                
-                e.preventDefault();
-                
-                const targetElement = document.querySelector(href);
-                if (targetElement) {
-                    const headerHeight = document.querySelector('.service-header').offsetHeight;
-                    const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - headerHeight;
-                    
-                    window.scrollTo({
-                        top: targetPosition,
-                        behavior: 'smooth'
-                    });
-                }
-            });
-        });
-        
-        // CAROUSEL FUNCTIONALITY
-        function initCarousel() {
-            const track = document.getElementById('carouselTrack');
-            const slides = document.querySelectorAll('.carousel-slide');
-            const prevBtn = document.querySelector('.carousel-prev');
-            const nextBtn = document.querySelector('.carousel-next');
-            const dotsContainer = document.getElementById('carouselDots');
-            
-            if (!track || !slides.length) return;
-            
-            let currentSlide = 0;
-            const totalSlides = slides.length;
-            
-            // Create navigation dots
-            slides.forEach((_, index) => {
-                const dot = document.createElement('button');
-                dot.className = 'carousel-dot';
-                dot.setAttribute('aria-label', `Przejdź do slajdu ${index + 1}`);
-                dot.addEventListener('click', () => goToSlide(index));
-                
-                if (index === 0) dot.classList.add('active');
-                dotsContainer.appendChild(dot);
-            });
-            
-            const dots = document.querySelectorAll('.carousel-dot');
-            
-            function updateCarousel() {
-                track.style.transform = `translateX(-${currentSlide * 100}%)`;
-                
-                dots.forEach((dot, index) => {
-                    dot.classList.toggle('active', index === currentSlide);
-                });
-            }
-            
-            function goToSlide(slideIndex) {
-                currentSlide = slideIndex;
-                updateCarousel();
-            }
-            
-            function nextSlide() {
-                currentSlide = (currentSlide + 1) % totalSlides;
-                updateCarousel();
-            }
-            
-            function prevSlide() {
-                currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
-                updateCarousel();
-            }
-            
-            prevBtn.addEventListener('click', prevSlide);
-            nextBtn.addEventListener('click', nextSlide);
-            
-            // Auto slide every 5 seconds
-            let autoSlideInterval = setInterval(nextSlide, 5000);
-            
-            // Pause auto slide on hover
-            const carouselContainer = document.querySelector('.carousel-container');
-            carouselContainer.addEventListener('mouseenter', () => {
-                clearInterval(autoSlideInterval);
-            });
-            
-            carouselContainer.addEventListener('mouseleave', () => {
-                autoSlideInterval = setInterval(nextSlide, 5000);
-            });
-            
-            // Touch swipe for mobile
-            let startX = 0;
-            let endX = 0;
-            
-            track.addEventListener('touchstart', (e) => {
-                startX = e.touches[0].clientX;
-                clearInterval(autoSlideInterval);
-            });
-            
-            track.addEventListener('touchmove', (e) => {
-                endX = e.touches[0].clientX;
-            });
-            
-            track.addEventListener('touchend', () => {
-                const threshold = 50;
-                
-                if (startX - endX > threshold) {
-                    nextSlide();
-                } else if (endX - startX > threshold) {
-                    prevSlide();
-                }
-                
-                autoSlideInterval = setInterval(nextSlide, 5000);
-            });
-            
-            // Keyboard navigation
-            document.addEventListener('keydown', (e) => {
-                if (e.key === 'ArrowLeft') prevSlide();
-                if (e.key === 'ArrowRight') nextSlide();
-            });
-            
-            updateCarousel();
-        }
-        
-        // Initialize carousel on page load
-        document.addEventListener('DOMContentLoaded', function() {
-            initCarousel();
-        });
-    </script>
-</body>
-</html>
+                        Cena zależy od wielkości terenu, stanu wyjściowego, wybranych materiałów i
